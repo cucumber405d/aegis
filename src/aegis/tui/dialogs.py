@@ -147,6 +147,12 @@ class ScanDialog(Viewer):
             self.dismiss(None)
 
 
+class ReportDialog(Viewer):
+    """A finished page that brings its own frame."""
+
+    KIND = "norton"
+
+
 class SettingsDialog(FarDialog[tuple[DataClass, bool, Settings]]):
     TITLE_TEXT = "Settings"
     BUTTONS = (("save", "Save"), ("cancel", "Cancel"))
@@ -199,10 +205,10 @@ class SaveDialog(FarDialog[str]):
 
 
 class SetupDialog(FarDialog[None]):
-    """Models: status, pull and qualification."""
+    """Models: status, pull, qualification and test."""
 
     TITLE_TEXT = "Models"
-    BUTTONS = (("pull", "Pull"), ("qualify", "Qualify"), ("close", "Close"))
+    BUTTONS = (("pull", "Pull"), ("qualify", "Qualify"), ("test", "Test"), ("close", "Close"))
     app: AegisApp
 
     def body(self) -> ComposeResult:
@@ -243,6 +249,8 @@ class SetupDialog(FarDialog[None]):
         model_id = table.coordinate_to_cell_key(table.cursor_coordinate).row_key.value or ""
         if button_id == "pull":
             self.app.start_pull(model_id)
+        elif button_id == "test":
+            self.app.start_test(model_id)
         else:
             self.app.start_qualify(model_id)
 

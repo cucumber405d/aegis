@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import asyncio
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 
 import httpx
@@ -16,6 +16,8 @@ from .ollama import OllamaClient, Progress
 from .pipeline import Pipeline
 from .scan import AVOID_TPS, Bench, ModelFit, OnStep, ScanReport, benchmark, findings, fit
 from .store import StateStore
+from .trust.run import OnAnswer, TestRun, run_test
+from .trust.stats import Settings
 from .types import AegisError, Machine, ModelStatus
 
 
@@ -168,6 +170,36 @@ class Service:
             self.state.candidates.add(model_id)
         self.save_state()
         return passed, report
+
+    async def test(
+        self,
+        model_id: str,
+        on_answer: OnAnswer,
+        *,
+        full: bool = False,
+        seed: int = 1,
+        temperatures: Sequence[float] = (0, 0.7),
+        thinking: Sequence[bool] = (False, True),
+    ) -> TestRun:
+        """Ask questions with known answers under several settings. A stopped run continues next time."""
+        spec = self.config.spec(model_id)
+        if not spec.is_local:
+            raise AegisError(f"{model_id} is a cloud model. Only local models can be tested for now.")
+        if model_id.removesuffix(":latest") not in await self._ollama.installed():
+            raise AegisError(f"{model_id} is not installed.", f"aegis pull {model_id}")
+        details = await self._ollama.details(model_id)
+        modes: Sequence[bool | None] = thinking if details.thinks else (None,)
+        return await run_test(
+            self._ollama,
+            model_id,
+            details.digest,
+            [Settings(temperature=t, thinking=m) for m in modes for t in temperatures],
+            folder=self.store.folder / "tests",
+            full=full,
+            seed=seed,
+            max_tokens=self.config.limits.reserve_output_tokens,
+            on_answer=on_answer,
+        )
 
     def save_state(self) -> None:
         self.store.save(self.state)

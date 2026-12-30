@@ -127,7 +127,7 @@ class ProgressPanel(Static):
             text.append(f"{seconds:5.1f}s\n", "#ffff00")
         if self.model.pull:
             name, status, percent = self.model.pull
-            text.append(f"\nPull {name}\n", "#00ffff")
+            text.append(f"\n{name}\n", "#00ffff")
             text.append(f"{bar(percent, 34)} {percent:3d}%\n", "#ffff00")
             text.append(status[:42])
         self.update(text)

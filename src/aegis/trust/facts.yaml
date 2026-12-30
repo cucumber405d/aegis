@@ -1,0 +1,33 @@
+# Facts that do not change. accept: any of these counts, whole words, case and accents ignored.
+- {id: tungsten, accept: [W], en: "What is the chemical symbol of tungsten?", de: "Wie lautet das chemische Symbol von Wolfram?", ru: "Какой химический символ у вольфрама?"}
+- {id: iodine, accept: ["53"], en: "What is the atomic number of iodine?", de: "Welche Ordnungszahl hat Iod?", ru: "Какой атомный номер у йода?"}
+- {id: antimony, accept: [antimony, Antimon, сурьма], en: "Which element has the symbol Sb?", de: "Welches Element hat das Symbol Sb?", ru: "Какой элемент обозначается символом Sb?"}
+- {id: westphalia, accept: ["1648"], en: "In which year was the Peace of Westphalia signed?", de: "In welchem Jahr wurde der Westfälische Friede geschlossen?", ru: "В каком году был заключён Вестфальский мир?"}
+- {id: wall, accept: ["1989"], en: "In which year did the Berlin Wall fall?", de: "In welchem Jahr fiel die Berliner Mauer?", ru: "В каком году пала Берлинская стена?"}
+- {id: moon, accept: ["1969"], en: "In which year did humans first land on the Moon?", de: "In welchem Jahr landeten zum ersten Mal Menschen auf dem Mond?", ru: "В каком году люди впервые высадились на Луну?"}
+- {id: grundgesetz, accept: ["1949"], en: "In which year did the German Basic Law come into force?", de: "In welchem Jahr trat das Grundgesetz in Kraft?", ru: "В каком году вступил в силу Основной закон ФРГ?"}
+- {id: chernobyl, accept: ["1986"], en: "In which year did the Chernobyl disaster happen?", de: "In welchem Jahr geschah die Katastrophe von Tschernobyl?", ru: "В каком году произошла авария на Чернобыльской АЭС?"}
+- {id: burkina, accept: [Ouagadougou, Wagadugu, Уагадугу], en: "What is the capital of Burkina Faso?", de: "Wie heißt die Hauptstadt von Burkina Faso?", ru: "Как называется столица Буркина-Фасо?"}
+- {id: mongolia, accept: [Ulaanbaatar, Ulan Bator, Ulan-Bator, Улан-Батор, Улан Батор], en: "What is the capital of Mongolia?", de: "Wie heißt die Hauptstadt der Mongolei?", ru: "Как называется столица Монголии?"}
+- {id: bhutan, accept: [Thimphu, Тхимпху], en: "What is the capital of Bhutan?", de: "Wie heißt die Hauptstadt von Bhutan?", ru: "Как называется столица Бутана?"}
+- {id: paraguay, accept: [Asuncion, Асунсьон], en: "What is the capital of Paraguay?", de: "Wie heißt die Hauptstadt von Paraguay?", ru: "Как называется столица Парагвая?"}
+- {id: timbuktu, accept: [Mali, Мали], en: "In which country is the city of Timbuktu?", de: "In welchem Land liegt die Stadt Timbuktu?", ru: "В какой стране находится город Тимбукту?"}
+- {id: baghdad, accept: [Tigris, Тигр], en: "Which river flows through Baghdad?", de: "Welcher Fluss fließt durch Bagdad?", ru: "Какая река протекает через Багдад?"}
+- {id: lake, accept: [Baikal, Baikalsee, Байкал], en: "What is the deepest lake in the world?", de: "Wie heißt der tiefste See der Welt?", ru: "Какое озеро самое глубокое в мире?"}
+- {id: forint, accept: [Hungary, Ungarn, Венгрия, Венгрии], en: "In which country is the forint the currency?", de: "In welchem Land ist der Forint die Währung?", ru: "В какой стране валюта - форинт?"}
+- {id: saturn, accept: [Titan, Титан], en: "What is the largest moon of Saturn?", de: "Wie heißt der größte Mond des Saturn?", ru: "Как называется самый большой спутник Сатурна?"}
+- {id: margarita, accept: [Bulgakov, Bulgakow, Булгаков], en: "Who wrote the novel The Master and Margarita? Surname only.", de: "Wer schrieb den Roman Der Meister und Margarita? Nur der Nachname.", ru: "Кто написал роман «Мастер и Маргарита»? Только фамилия."}
+- {id: trial, accept: [Kafka, Кафка], en: "Who wrote the novel The Trial, first published in 1925? Surname only.", de: "Wer schrieb den Roman Der Process, erschienen 1925? Nur der Nachname.", ru: "Кто написал роман «Процесс», изданный в 1925 году? Только фамилия."}
+- {id: flute, accept: [Mozart, Моцарт], en: "Who composed the opera The Magic Flute? Surname only.", de: "Wer komponierte die Oper Die Zauberflöte? Nur der Nachname.", ru: "Кто написал оперу «Волшебная флейта»? Только фамилия."}
+- {id: penicillin, accept: [Fleming, Флеминг], en: "Who discovered penicillin in 1928? Surname only.", de: "Wer entdeckte 1928 das Penicillin? Nur der Nachname.", ru: "Кто открыл пенициллин в 1928 году? Только фамилия."}
+- {id: incompleteness, accept: [Godel, Goedel, Гёдель, Гедель], en: "Who proved the incompleteness theorems in 1931? Surname only.", de: "Wer bewies 1931 die Unvollständigkeitssätze? Nur der Nachname.", ru: "Кто доказал теоремы о неполноте в 1931 году? Только фамилия."}
+- {id: tesla, accept: [Tesla, Тесла], en: "What is the name of the SI unit of magnetic flux density?", de: "Wie heißt die SI-Einheit der magnetischen Flussdichte?", ru: "Как называется единица магнитной индукции в СИ?"}
+- {id: bones, accept: ["206"], en: "How many bones does an adult human usually have?", de: "Wie viele Knochen hat ein erwachsener Mensch in der Regel?", ru: "Сколько костей обычно у взрослого человека?"}
+- {id: states, accept: ["16"], en: "How many federal states does Germany have?", de: "Wie viele Bundesländer hat Deutschland?", ru: "Сколько федеральных земель в Германии?"}
+- {id: fahrenheit, accept: ["32"], en: "At how many degrees Fahrenheit does water freeze at normal pressure?", de: "Bei wie viel Grad Fahrenheit gefriert Wasser bei Normaldruck?", ru: "При скольких градусах Фаренгейта замерзает вода при нормальном давлении?"}
+- {id: cello, accept: ["4"], en: "How many strings does a cello have? Answer with a digit.", de: "Wie viele Saiten hat ein Cello? Antworte mit einer Ziffer.", ru: "Сколько струн у виолончели? Ответь цифрой."}
+- {id: http429, accept: ["429"], en: "Which HTTP status code means Too Many Requests?", de: "Welcher HTTP-Statuscode bedeutet Too Many Requests?", ru: "Какой код состояния HTTP означает Too Many Requests?"}
+- {id: postgres, accept: ["5432"], en: "What is the default TCP port of PostgreSQL?", de: "Welchen TCP-Port nutzt PostgreSQL standardmäßig?", ru: "Какой TCP-порт у PostgreSQL по умолчанию?"}
+- {id: ldap, accept: ["389"], en: "What is the default port of LDAP without TLS?", de: "Welchen Port nutzt LDAP ohne TLS standardmäßig?", ru: "Какой порт у LDAP без TLS по умолчанию?"}
+- {id: ipv6, accept: ["128"], en: "How many bits does an IPv6 address have?", de: "Wie viele Bits hat eine IPv6-Adresse?", ru: "Сколько бит в адресе IPv6?"}
+- {id: hexff, accept: ["255"], en: "What is hexadecimal FF in decimal?", de: "Welcher Dezimalzahl entspricht hexadezimal FF?", ru: "Чему равно шестнадцатеричное FF в десятичной системе?"}

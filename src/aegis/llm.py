@@ -56,6 +56,10 @@ class LlmCaller:
         settings = ModelSettings(
             max_tokens=self._limits.reserve_output_tokens, timeout=self._limits.call_timeout_s
         )
+        if spec.temperature is not None:
+            settings["temperature"] = spec.temperature
+        if spec.thinking is False:
+            settings["extra_body"] = {"reasoning_effort": "none"}  # thinking models think by default
         # retries=0: an empty or broken answer is a routing signal, not something to hide.
         agent = Agent(self._factory(spec), model_settings=settings, retries=0)
         result = await agent.run(prompt)

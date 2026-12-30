@@ -76,6 +76,9 @@ class ModelSpec(Frozen):
     price_in: float = Field(default=0, ge=0, description="USD per 1M input tokens")
     price_out: float = Field(default=0, ge=0, description="USD per 1M output tokens")
     size_gb: float = Field(default=0, ge=0, description="Download size of a local model")
+    # None: the model's own default. `aegis test` finds good values.
+    temperature: float | None = Field(default=None, ge=0, le=2)
+    thinking: bool | None = Field(default=None, description="Local models only")
 
     @property
     def is_local(self) -> bool:

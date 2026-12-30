@@ -21,7 +21,7 @@ def check_answer(req: RouteRequest, assessment: Assessment, call: CallResult) ->
             passed=call.finish_reason != "length",
             detail="" if call.finish_reason != "length" else "cut off at the token limit",
         ),
-        _no_loop(text),
+        no_loop(text),
     ]
     if req.expect_json:
         results.append(_valid_json(text))
@@ -30,7 +30,7 @@ def check_answer(req: RouteRequest, assessment: Assessment, call: CallResult) ->
     return tuple(results)
 
 
-def _no_loop(text: str) -> CheckResult:
+def no_loop(text: str) -> CheckResult:
     """Small models sometimes repeat one line forever."""
     lines = [s for s in (line.strip() for line in _CODE.sub("", text).splitlines()) if len(s) > 20]
     line, count = Counter(lines).most_common(1)[0] if lines else ("", 0)
