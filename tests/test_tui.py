@@ -391,6 +391,8 @@ def test_snapshot_scan(snap_compare, make_app):
         await until(pilot, lambda: isinstance(app.screen, ScanDialog))
         await pilot.press("enter")
         await until(pilot, lambda: "evict" in app.screen.content.plain and not app.measuring)
+        # A pressed button is tinted for 0.2 s: without this the picture depends on the machine.
+        await until(pilot, lambda: not app.screen.query("Button.-active"), "the button to be released")
 
     assert snap_compare(app, terminal_size=SIZE, run_before=before)
 
