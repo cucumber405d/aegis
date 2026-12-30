@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import time
 
 import pytest
 from textual.widgets import Button, Checkbox, RichLog, Static, TextArea
@@ -40,8 +41,10 @@ def make_app(make_service, folder):
 
 
 async def until(pilot, condition, what="condition"):
-    for _ in range(200):
-        await pilot.pause(0.01)
+    """Wait by the clock, not by counting pauses: on Windows a 10 ms pause can end at once."""
+    deadline = time.perf_counter() + 10
+    while time.perf_counter() < deadline:
+        await pilot.pause(0.02)
         if condition():
             return
     raise AssertionError(f"timed out waiting for {what}")
@@ -285,6 +288,7 @@ async def test_scan_measures_and_shows_the_result(make_app):
         assert app.focused.id == "bench"
         await pilot.press("enter")
         await until(pilot, lambda: "t/s" in app.screen.content.plain and not app.measuring, "the measurement")
+        await until(pilot, lambda: not app.screen.query("Button.-active"), "the button to be released")
         assert app.service.store.load().bench
         await pilot.press("escape")
         assert not isinstance(app.screen, ScanDialog)
@@ -389,10 +393,10 @@ def test_snapshot_scan(snap_compare, make_app):
         await still(app)(pilot)
         await pilot.press("f7")
         await until(pilot, lambda: isinstance(app.screen, ScanDialog))
+        for button in app.screen.query(Button):
+            button.active_effect_duration = 0  # no 0.2 s tint in the picture
         await pilot.press("enter")
         await until(pilot, lambda: "evict" in app.screen.content.plain and not app.measuring)
-        # A pressed button is tinted for 0.2 s: without this the picture depends on the machine.
-        await until(pilot, lambda: not app.screen.query("Button.-active"), "the button to be released")
 
     assert snap_compare(app, terminal_size=SIZE, run_before=before)
 
