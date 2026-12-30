@@ -116,10 +116,11 @@ class Viewer(FarDialog[None]):
 class ScanDialog(Viewer):
     """The scan report. Measuring runs in the app, so its result survives a closed dialog."""
 
+    KIND = "norton"
     BUTTONS = (("bench", "Measure"), ("close", "Close"))
     app: AegisApp
 
-    def __init__(self, content: str) -> None:
+    def __init__(self, content: Text) -> None:
         super().__init__("System scan", content)
 
     def body(self) -> ComposeResult:
@@ -127,8 +128,8 @@ class ScanDialog(Viewer):
             yield Static(self.content, id="report")
         yield Static("Measuring takes a few minutes and reloads the models.", id="scan-status")
 
-    def show(self, report: str) -> None:
-        self.content = Text(report)
+    def show(self, report: Text) -> None:
+        self.content = report
         self.query_one("#report", Static).update(self.content)
 
     def show_status(self, text: str) -> None:

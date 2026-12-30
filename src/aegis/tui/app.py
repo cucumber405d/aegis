@@ -21,7 +21,7 @@ from .. import __version__
 from ..config import default_config_text
 from ..pipeline import Stage
 from ..progress import ProgressModel
-from ..scan import render
+from ..screen import screen
 from ..service import Service
 from ..types import AegisError, Attachment, DataClass, ModelStatus, RouteRequest, RunResult
 from .dialogs import Confirm, ErrorBox, FarDialog, SaveDialog, ScanDialog, SettingsDialog, SetupDialog, Viewer
@@ -274,7 +274,7 @@ class AegisApp(App[None]):
     @work(exclusive=True, group="scan")
     async def action_scan(self) -> None:
         self.write_log("Scanning the system.", "#00ffff")
-        self.push_screen(ScanDialog(render(await self.service.scan())))
+        self.push_screen(ScanDialog(screen(await self.service.scan())))
 
     # --- file tree ---
 
@@ -401,7 +401,7 @@ class AegisApp(App[None]):
     async def _bench_worker(self) -> None:
         status = "Stopped, nothing was changed."
         try:
-            report = render(await self.service.bench(self._on_bench_step))
+            report = screen(await self.service.bench(self._on_bench_step))
             status = "Done. F5 copies the report."
             if isinstance(self.screen, ScanDialog):
                 self.screen.show(report)

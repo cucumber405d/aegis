@@ -68,3 +68,6 @@ FarDialog { align: center middle; background: #000000 40%; }
 #models > .datatable--odd-row, #models > .datatable--even-row { background: #008080; }
 #setup-status { color: #ffff00; margin-top: 1; }
 #scan-status { color: #ffff00; margin-top: 1; height: auto; }
+/* The page brings its own frame. */
+#box.norton { width: 84; height: 94%; background: #0000a8; color: #ffffff; border: none; padding: 1 2; }
+#box.norton #page { background: #0000a8; scrollbar-color: #00a8a8; scrollbar-background: #0000a8; }

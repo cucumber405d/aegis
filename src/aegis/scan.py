@@ -8,13 +8,14 @@ from collections.abc import Callable, Collection
 from enum import StrEnum
 
 from .config import Config
-from .hardware import VRAM_FACTOR, Hardware, exceeds_gpu
-from .ollama import OllamaClient
+from .hardware import MIN_DRIVER, VRAM_FACTOR, Hardware, driver_too_old, exceeds_gpu
+from .ollama import Loaded, OllamaClient
 from .types import AegisError, Frozen
 
 FAST_TPS, OK_TPS = 30, 10  # generated tokens per second; reading speed of a person is about 5
 AVOID_TPS = 5
 SWITCH_LIMIT_S = 1.0
+LOW_DISK_GB = 10
 
 OnStep = Callable[[str], None]
 
@@ -53,13 +54,29 @@ class Bench(Frozen):
     switch_s: float | None = None  # loading time of one assessor -> worker round trip
 
 
+class Level(StrEnum):
+    """Ordered from urgent to fine."""
+
+    FAIL = "fail"
+    WARN = "warn"
+    INFO = "info"
+    OK = "ok"
+
+
+class Finding(Frozen):
+    level: Level
+    text: str
+    fix: str = ""
+
+
 class ScanReport(Frozen):
     hardware: Hardware
     ollama_up: bool
     ollama_version: str | None = None
     models: tuple[ModelFit, ...]
     bench: Bench | None = None
-    advice: tuple[str, ...] = ()
+    loaded: dict[str, Loaded] = {}  # in memory right now
+    findings: tuple[Finding, ...] = ()
 
 
 def fit(size_gb: float, hw: Hardware, ollama_vram_gb: float) -> Fit:
@@ -143,96 +160,101 @@ async def benchmark(
     return Bench(gpu=gpu, models=tuple(results), worker=worker, others=others, switch_s=switch)
 
 
-def advice(report: ScanReport, config: Config) -> list[str]:
-    hw, tips = report.hardware, []
-    if hw.vram_gb is None:
-        tips.append("No NVIDIA GPU found: fit is unknown. Measure to see the real speed.")
-    for m in report.models:
-        if m.configured and not m.installed and exceeds_gpu(m.size_gb, hw):
-            tips.append(
-                f"{m.id} needs about {m.size_gb * VRAM_FACTOR:.0f} GB VRAM. Aegis will not suggest it."
+def findings(report: ScanReport, config: Config) -> list[Finding]:
+    """What is fine, what to fix and how. Urgent first."""
+    found = [*_gpu_findings(report), *_model_findings(report, config), *_bench_findings(report, config)]
+    disk = report.hardware.free_disk_gb
+    if disk is not None and disk < LOW_DISK_GB:
+        found.append(
+            Finding(
+                level=Level.WARN,
+                text=f"Only {disk:.0f} GB of disk are free.",
+                fix="Remove models you do not use: ollama rm <model>.",
             )
-    if report.bench is None:
-        return tips
-    for b in report.bench.models:
-        spec = next((m for m in config.models if m.id == b.id), None)
-        if spec is None or b.error:
+        )
+    order = list(Level)
+    return sorted(found, key=lambda f: order.index(f.level))
+
+
+def _gpu_findings(report: ScanReport) -> list[Finding]:
+    hw = report.hardware
+    if not report.ollama_up:
+        return [Finding(level=Level.FAIL, text="Ollama does not answer.", fix="Start it: ollama serve.")]
+    if hw.gpu is None:
+        if "NVIDIA" in hw.vendors:
+            text = "An NVIDIA card is installed, but its driver does not answer. Models run on the CPU."
+            fix = "Install the current NVIDIA driver and restart Ollama. The CUDA Toolkit is not needed."
+            return [Finding(level=Level.FAIL, text=text, fix=fix)]
+        cards = " and ".join(hw.vendors) or "no supported"
+        text = f"No NVIDIA card ({cards} graphics): GPU memory is unknown."
+        return [Finding(level=Level.INFO, text=text, fix="Measure to see the real speed.")]
+    if driver_too_old(hw):
+        minimum = MIN_DRIVER[(hw.os or "").split(" ")[0]]
+        text = f"NVIDIA driver {hw.driver} is too old, Ollama needs {minimum:.2f}."
+        return [Finding(level=Level.FAIL, text=text, fix="Update the driver and restart Ollama.")]
+    return [Finding(level=Level.OK, text=f"NVIDIA driver {hw.driver or 'version unknown'} works.")]
+
+
+def _model_findings(report: ScanReport, config: Config) -> list[Finding]:
+    return [
+        Finding(
+            level=Level.INFO,
+            text=f"{m.id} needs about {m.size_gb * VRAM_FACTOR:.0f} GB VRAM. Aegis will not suggest it.",
+        )
+        for m in report.models
+        if m.configured and not m.installed and exceeds_gpu(m.size_gb, report.hardware)
+    ]
+
+
+def _bench_findings(report: ScanReport, config: Config) -> list[Finding]:
+    bench, found = report.bench, []
+    if bench is None:
+        return [Finding(level=Level.INFO, text="Speed is not measured yet.", fix="aegis scan --bench")]
+    windows: dict[tuple[int, int], list[str]] = {}
+    on_gpu = []
+    for b in bench.models:
+        if b.error:
+            found.append(Finding(level=Level.FAIL, text=f"{b.id} could not be measured.", fix=b.error))
             continue
-        if b.gpu_share is not None and b.gpu_share < 0.99:
-            tips.append(
-                f"{b.id} runs only {b.gpu_share:.0%} on the GPU. Close programs that use the GPU "
-                f"or lower OLLAMA_CONTEXT_LENGTH."
-            )
-        if b.context and b.context < spec.context:
-            tips.append(
-                f"{b.id} has a {b.context:,} token window, the config says {spec.context:,}: long input is cut. "
-                f"Set OLLAMA_CONTEXT_LENGTH={spec.context} or lower context in the config, then measure again."
-            )
-        if b.context and b.context > spec.context:
-            tips.append(
-                f"{b.id} has a {b.context:,} token window, Aegis uses only {spec.context:,}. The rest takes VRAM. "
-                f"Set the context length of Ollama to {spec.context} (app settings or OLLAMA_CONTEXT_LENGTH)."
+        spec = next((m for m in config.models if m.id == b.id), None)
+        if spec is None:
+            continue
+        if b.context and b.context != spec.context:
+            windows.setdefault((b.context, spec.context), []).append(b.id)
+        if b.gpu_share is not None and b.gpu_share >= 0.99:
+            on_gpu.append(b.id)
+        elif b.gpu_share is not None and report.hardware.gpu:
+            nothing = b.gpu_share < 0.01
+            where = "runs on the CPU" if nothing else f"is only {b.gpu_share:.0%} on the GPU"
+            fix = "Close programs that use the GPU, lower the context, or try OLLAMA_KV_CACHE_TYPE=q8_0."
+            found.append(
+                Finding(level=Level.FAIL if nothing else Level.WARN, text=f"{b.id} {where}.", fix=fix)
             )
         if b.gen_tps and b.first_tps and b.gen_tps > 2 * b.first_tps:
-            tips.append(
-                f"{b.id}: the first answer after loading is slow, {b.first_tps:.0f} instead of {b.gen_tps:.0f} "
-                f"tokens/s. Fewer reloads help."
-            )
+            text = f"{b.id}: first answer after loading is slow, {b.first_tps:.0f} t/s instead of {b.gen_tps:.0f}."
+            found.append(Finding(level=Level.INFO, text=text, fix="Fewer reloads help."))
         if b.gen_tps is not None and b.gen_tps < AVOID_TPS:
-            tips.append(f"{b.id} is very slow. Aegis uses it only if no other model is strong enough.")
-    if report.bench.others:
-        names = ", ".join(report.bench.others)
-        tips.append(f"Loaded by other programs and taking memory during the measurement: {names}.")
-    switch, worker = report.bench.switch_s, report.bench.worker
-    if switch is not None and switch > SWITCH_LIMIT_S:
-        tips.append(
-            f"{config.assessor} and {worker} do not stay in memory together: reloading costs about "
-            f"{switch:.1f} s per request. Free VRAM, lower the context, or use {worker} as the assessor too."
-        )
-    return tips
-
-
-def _gb(value: float | None) -> str:
-    return "unknown" if value is None else f"{value:.1f} GB"
-
-
-def render(report: ScanReport) -> str:
-    hw, bench = report.hardware, report.bench
-    free = hw.vram_gb - hw.vram_used_gb if hw.vram_gb is not None and hw.vram_used_gb is not None else None
-    ollama = report.ollama_version or "version unknown"
-    lines = [
-        "SYSTEM",
-        f"  OS      {hw.os or 'unknown'}",
-        f"  CPU     {hw.cpu or 'unknown'}, {hw.cores or '?'} threads",
-        f"  RAM     {_gb(hw.ram_gb)}, free {_gb(hw.ram_free_gb)}",
-        f"  GPU     {hw.gpu or 'unknown'}",
-        f"  VRAM    {_gb(hw.vram_gb)}, free {_gb(free)}",
-        f"  Disk    free {_gb(hw.free_disk_gb)}",
-        f"  Ollama  {ollama if report.ollama_up else 'Ollama does not answer. Start it with `ollama serve`.'}",
-        "",
-        "MODELS (estimate from size and free memory)",
-    ]
-    for m in report.models:
-        note = "" if m.installed else ", not installed"
-        note += "" if m.configured else ", not in the config"
-        lines.append(f"  {m.id:<24}{m.size_gb:5.1f} GB  {m.fit}{note}")
-    lines += ["", "SPEED"]
-    if bench is None:
-        lines.append("  Not measured yet.")
-    else:
-        lines.append(f"  {'model':<24}{'load':>7}{'read t/s':>10}{'write t/s':>11}{'on GPU':>8}{'window':>9}")
-        for b in bench.models:
-            if b.error or b.load_s is None or b.prompt_tps is None or b.gen_tps is None:
-                lines.append(f"  {b.id:<24} failed: {b.error}")
-                continue
-            share = "?" if b.gpu_share is None else f"{b.gpu_share:.0%}"
-            window = "?" if b.context is None else f"{b.context:,}"
-            lines.append(
-                f"  {b.id:<24}{b.load_s:>6.1f}s{b.prompt_tps:>10.0f}{b.gen_tps:>11.1f}{share:>8}{window:>9}"
-                f"  {verdict(b.gen_tps)}"
+            text = f"{b.id} is very slow. Aegis uses it only if no other model is strong enough."
+            found.append(Finding(level=Level.WARN, text=text, fix="Use a smaller model."))
+    for (actual, wanted), names in windows.items():
+        effect = "long input is cut" if actual < wanted else "the rest takes VRAM"
+        found.append(
+            Finding(
+                level=Level.WARN,
+                text=f"Window is {actual:,} tokens, Aegis uses {wanted:,}: {effect} ({', '.join(names)}).",
+                fix=f"Set the context length to {wanted} in the Ollama app or OLLAMA_CONTEXT_LENGTH={wanted}.",
             )
-        if bench.switch_s is not None:
-            lines.append(f"  Loading per request, assessor and {bench.worker}: {bench.switch_s:.1f}s")
-    lines += ["", "ADVICE"]
-    lines += [f"  {i}. {tip}" for i, tip in enumerate(report.advice, 1)] or ["  Nothing to change."]
-    return "\n".join(lines)
+        )
+    if bench.others:
+        text = f"Other programs had models in memory during the measurement: {', '.join(bench.others)}."
+        found.append(Finding(level=Level.WARN, text=text, fix="Close them and measure again."))
+    if bench.switch_s is not None and bench.switch_s > SWITCH_LIMIT_S:
+        text = f"{config.assessor} and {bench.worker} evict each other: reloading costs {bench.switch_s:.1f} s per request."
+        fix = f"Free VRAM, lower the context, or use {bench.worker} as the assessor too."
+        found.append(Finding(level=Level.WARN, text=text, fix=fix))
+    elif bench.switch_s is not None:
+        text = f"{config.assessor} and {bench.worker} stay in memory together."
+        found.append(Finding(level=Level.OK, text=text))
+    if on_gpu:
+        found.append(Finding(level=Level.OK, text=f"Fully on the GPU: {', '.join(on_gpu)}."))
+    return found

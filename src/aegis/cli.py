@@ -9,10 +9,12 @@ import os
 import sys
 from pathlib import Path
 
+from rich.console import Console
+
 from . import __version__
 from .config import aegis_home
 from .evals import eval_fixed, eval_router, eval_routing, load_cases
-from .scan import render
+from .screen import WIDTH, screen
 from .service import Service, build_service
 from .types import AegisError, Attachment, DataClass, ModelStatus, RouteRequest
 
@@ -126,7 +128,8 @@ async def _qualify(service: Service, args: argparse.Namespace) -> int:
 
 async def _scan(service: Service, args: argparse.Namespace) -> int:
     report = await (service.bench(_note) if args.bench else service.scan())
-    print(render(report))
+    # Colours only on a terminal; a file gets the same page as plain text.
+    Console(width=max(WIDTH, 80), legacy_windows=False).print(screen(report))
     return 0
 
 

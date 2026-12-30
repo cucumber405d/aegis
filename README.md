@@ -4,6 +4,8 @@ LLM routing agent. Aegis assesses a prompt and its context, picks the cheapest m
 
 ![Aegis console UI, sample data](docs/screenshot.png)
 
+![System page, sample data](docs/screenshot-scan.png)
+
 ## What it does
 
 - **Keeps confidential data local.** Requests are confidential unless marked public, and hard rules, not a model, enforce that. A cloud model posing as local, or a remote Ollama host, is rejected at startup.

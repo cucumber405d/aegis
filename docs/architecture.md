@@ -24,7 +24,7 @@ request
 
 **Model states:** `allowed -> pulling -> candidate -> active`. `candidate` is saved before the download starts. Models the user installed without Aegis count as active.
 
-**The machine counts too.** `scan.py` reads the hardware and can measure the models. Routing uses two results: a model too big for the whole GPU is not suggested for a pull, and a model measured below 5 tokens/s is used only if no other one is strong enough. A measurement belongs to the GPU it was made on. Unknown hardware limits nothing.
+**The machine counts too.** `scan.py` reads the hardware, can measure the models and turns the result into findings with a fix. `screen.py` draws the page that CLI and TUI share. Routing uses two results: a model too big for the whole GPU is not suggested for a pull, and a model measured below 5 tokens/s is used only if no other one is strong enough. A measurement belongs to the GPU it was made on. Unknown hardware limits nothing.
 
 ## Quality
 

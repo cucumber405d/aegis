@@ -14,7 +14,7 @@ from .hardware import Hardware, exceeds_gpu, probe, pull_problems
 from .llm import Assessor, Caller, LlmAssessor, LlmCaller, model_factory
 from .ollama import OllamaClient, Progress
 from .pipeline import Pipeline
-from .scan import AVOID_TPS, Bench, ModelFit, OnStep, ScanReport, advice, benchmark, fit
+from .scan import AVOID_TPS, Bench, ModelFit, OnStep, ScanReport, benchmark, findings, fit
 from .store import StateStore
 from .types import AegisError, Machine, ModelStatus
 
@@ -105,7 +105,8 @@ class Service:
             sizes, up = await self._ollama.sizes(), True
         except AegisError:
             sizes, up = {}, False
-        ollama_vram = sum(m.vram_gb for m in (await self._ollama.loaded()).values())
+        loaded = await self._ollama.loaded()
+        ollama_vram = sum(m.vram_gb for m in loaded.values())
         configured = {m.id.removesuffix(":latest"): m for m in self.config.models if m.is_local}
         models = tuple(
             ModelFit(
@@ -123,8 +124,9 @@ class Service:
             ollama_version=await self._ollama.version(),
             models=models,
             bench=self._valid_bench(hw),
+            loaded=loaded,
         )
-        return report.model_copy(update={"advice": tuple(advice(report, self.config))})
+        return report.model_copy(update={"findings": tuple(findings(report, self.config))})
 
     async def bench(self, on_step: OnStep) -> ScanReport:
         """Measure the installed models of the config and remember the result for routing."""
