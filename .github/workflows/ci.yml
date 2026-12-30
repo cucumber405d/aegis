@@ -40,3 +40,13 @@ jobs:
       # No models and no network: everything external is faked
       - name: Test
         run: uv run pytest -q
+
+      # Expected and actual screenshots side by side, to see why a UI test failed
+      - name: Keep the screenshot report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: snapshot-report-${{ matrix.os }}-py${{ matrix.python }}
+          path: snapshot_report.html
+          if-no-files-found: ignore
+          retention-days: 7
