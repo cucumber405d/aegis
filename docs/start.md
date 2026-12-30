@@ -23,6 +23,10 @@ ollama pull qwen3.5:9b
 
 Cloud models are optional. Set `ANTHROPIC_API_KEY` in the environment, never in a file of this repository.
 
+## GPU
+
+Ollama brings its own CUDA libraries, the CUDA Toolkit is not needed. What counts is the NVIDIA driver: 551.61 or newer on Windows, 550 or newer on Linux. `uv run aegis scan` checks it.
+
 ## Run
 
 ```
