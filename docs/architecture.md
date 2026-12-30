@@ -1,0 +1,38 @@
+# Architecture
+
+```
+request
+  -> guard.py      size limits, prompt injection signals
+  -> llm.py        assessor: small local model -> Assessment
+  -> router.py     hard rules, then cheapest sufficient model -> RouteDecision
+  -> llm.py        call the model
+  -> checks.py     deterministic checks -> ok, or one escalation
+  -> RunResult     every attempt, decision, cost and latency
+```
+
+`pipeline.py` runs these steps. `service.py` wires them and is shared by `cli.py` and `tui/`. Only `tui/` imports Textual.
+
+## Decisions
+
+**Rules outrank the model.** The assessor only ranks models that the rules allow. A prompt injection can distort the rating, and so the cost or quality, but it cannot send confidential data to the cloud.
+
+**Local means local.** `config.py` rejects an Ollama host that is not local or explicitly trusted, and Ollama's `-cloud` models. Local calls ignore `OLLAMA_BASE_URL` and `HTTP_PROXY`.
+
+**At most two calls.** A bad answer goes to a stronger model, a failed call to an equal or stronger one. If both fail their checks, the user gets the answer with the failed checks named.
+
+**If the assessor fails**, difficulty 3 is assumed and a warning is shown.
+
+**Model states:** `allowed -> pulling -> candidate -> active`. `candidate` is saved before the download starts. Models the user installed without Aegis count as active.
+
+**The machine counts too.** `scan.py` reads the hardware and can measure the models. Routing uses two results: a model too big for the whole GPU is not suggested for a pull, and a model measured below 5 tokens/s is used only if no other one is strong enough. A measurement belongs to the GPU it was made on. Unknown hardware limits nothing.
+
+## Quality
+
+`golden.yaml` holds labelled requests. `aegis eval` reports under-routing (too weak a model, hurts quality) separately from over-routing (too strong, costs money). Answers are checked for expected facts. The set is small: treat its numbers as a smoke test, and extend it with real requests.
+
+## Not built yet
+
+- OpenAI-compatible HTTP endpoint for Athena and other clients
+- LLM judge for answers; it needs hand-labelled answers for calibration first
+- Prometheus metrics
+- Detection of personal data in requests marked public

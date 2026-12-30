@@ -1,0 +1,25 @@
+# Aegis defaults. Copy to ~/.aegis/config.yaml and edit; that file replaces this one.
+ollama:
+  base_url: http://localhost:11434
+  # Hosts besides localhost that count as local, e.g. the Windows host seen from WSL.
+  # Confidential data may be sent there, so list only machines you control.
+  trusted_hosts: []
+
+# Small local model that assesses every request. Must be a local model from the list below.
+assessor: qwen3.5:4b
+
+limits:
+  max_input_chars: 400000
+  reserve_output_tokens: 8192  # includes the reasoning of thinking models
+  call_timeout_s: 300
+
+# tier = highest difficulty (1-4) the model is trusted with. These are starting values:
+# correct them with `aegis eval`.
+# context of local models must match OLLAMA_CONTEXT_LENGTH of the Ollama server (docs/start.md).
+models:
+  - {id: "qwen3.5:4b", provider: ollama, tier: 1, context: 32768, size_gb: 3.4}
+  - {id: "qwen3.5:9b", provider: ollama, tier: 2, context: 32768, size_gb: 6.6}
+  - {id: "qwen3.5:27b", provider: ollama, tier: 3, context: 32768, size_gb: 17}
+  # List prices in USD per 1M tokens, December 2026.
+  - {id: claude-sonnet-5-6, provider: anthropic, tier: 3, context: 1000000, price_in: 2, price_out: 10}
+  - {id: claude-opus-5-6, provider: anthropic, tier: 4, context: 1000000, price_in: 4, price_out: 20}

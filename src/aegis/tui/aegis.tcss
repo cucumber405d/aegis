@@ -1,0 +1,70 @@
+/* Classic Far palette. All styles live here. */
+Screen { background: #000080; color: #c0c0c0; }
+
+#columns { height: 1fr; }
+#left { width: 48; }
+#right { width: 1fr; }
+
+#tree, #progress, #prompt, #feed, #log {
+    background: #000080;
+    color: #c0c0c0;
+    border: double #00ffff;
+    border-title-color: #ffffff;
+    border-title-align: center;
+    border-subtitle-color: #ffff00;
+    scrollbar-size-vertical: 1;
+    scrollbar-background: #000080;
+    scrollbar-background-hover: #000080;
+    scrollbar-color: #00ffff;
+    padding: 0 1;
+}
+#tree { height: 1fr; background-tint: transparent; }
+#tree > .tree--cursor, #tree:focus > .tree--cursor { background: #008080; color: #ffffff; text-style: none; }
+#tree > .tree--highlight-line { background: #000080; }
+#tree > .tree--guides, #tree > .tree--guides-selected, #tree > .tree--guides-hover { color: #008080; }
+#progress { height: 13; }
+#prompt { height: 8; background-tint: transparent; }
+#prompt .text-area--cursor { background: #ffff00; color: #000080; }
+#prompt .text-area--cursor-line { background: #000080; }
+#prompt .text-area--selection { background: #008080; }
+#feed { height: 1fr; }
+#feed Static { margin-bottom: 1; }
+#log { height: 9; }
+#tree:focus, #prompt:focus, #feed:focus, #log:focus { border-title-style: reverse; }
+
+#status { height: 1; background: #008080; color: #ffffff; }
+Footer { background: #000000; color: #c0c0c0; }
+FooterKey { background: #000000; color: #c0c0c0; }
+FooterKey .footer-key--key { background: #000000; color: #ffffff; }
+FooterKey .footer-key--description { background: #008080; color: #000000; padding: 0 1; }
+
+/* Dialogs */
+FarDialog { align: center middle; background: #000000 40%; }
+#box {
+    width: 72; height: auto; max-height: 90%;
+    background: #008080; color: #ffffff;
+    border: double #ffffff; border-title-color: #ffffff; border-title-align: center;
+    padding: 1 2;
+}
+#box.red { background: #aa0000; }
+#box.viewer { width: 90%; height: 90%; background: #000000; color: #c0c0c0; border-title-color: #ffff00; }
+#page { height: 1fr; background: #000000; scrollbar-size-vertical: 1; scrollbar-color: #ffff00; scrollbar-background: #000000; }
+.message { margin-bottom: 1; }
+.note { color: #ffff00; margin: 0 0 1 4; }
+
+#buttons { height: 1; align: center middle; margin-top: 1; }
+#buttons Button { min-width: 11; margin: 0 1; background: #c0c0c0; color: #000000; border: none; text-style: none; }
+#buttons Button:focus { background: #ffff00; color: #000000; text-style: bold; }
+
+#box Checkbox { background: #008080; color: #ffffff; border: none; padding: 0; width: 100%; }
+#box Checkbox:focus > .toggle--label { background: #000000; color: #ffff00; }
+#box Checkbox > .toggle--button { background: #000080; color: #000080; }
+#box Checkbox.-on > .toggle--button { background: #000080; color: #ffff00; }
+#box Input { background: #000080; color: #ffffff; border: none; }
+
+#models { height: auto; max-height: 14; background: #008080; color: #ffffff; }
+#models > .datatable--header { background: #008080; color: #ffff00; }
+#models > .datatable--cursor { background: #000000; color: #ffffff; }
+#models > .datatable--odd-row, #models > .datatable--even-row { background: #008080; }
+#setup-status { color: #ffff00; margin-top: 1; }
+#scan-status { color: #ffff00; margin-top: 1; height: auto; }
