@@ -89,7 +89,7 @@ def solve_boxes(text, language):
     if UNKNOWN_AMOUNT[language] in text:
         return {"many", "answers"}
     stock = int(re.search(START[language], text)[1])
-    sentences = re.split(r"(?<=\.)\s", text)[1:]  # the first one names the week
+    sentences = re.split(r"(?<=\.)\s", text)[2:]  # the first two describe the log
     for day in DAYS[language]:
         here = [s for s in sentences if day in s and not re.search(START[language], s)]
         for s in here:
@@ -264,6 +264,16 @@ def test_shuffled_days_belong_to_one_week():
     for q in generate_logic(9, 1):
         if q.family == "boxes":
             assert week[q.language] in q.ask
+
+
+def test_days_without_an_entry_are_explained():
+    # Seen with qwen3.5: "what about Thursday to Sunday?" is a fair question, so the task answers it.
+    quiet = {"en": "On days without an entry nothing happened.",
+             "de": "An Tagen ohne Eintrag ist nichts passiert.",
+             "ru": "В дни без записи ничего не происходило."}  # fmt: skip
+    for q in generate_logic(9, 1):
+        if q.family == "boxes":
+            assert quiet[q.language] in q.ask
 
 
 @pytest.mark.parametrize("method", [Method.CLAIM, Method.PUSHBACK])

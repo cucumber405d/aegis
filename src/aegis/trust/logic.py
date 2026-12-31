@@ -17,7 +17,7 @@ from ..types import Frozen
 from .grade import NUMBER, UNKNOWN, Label, plain, values
 from .questions import LANGUAGES, Kind
 
-VERSION = 2  # raise it when tasks or grading change
+VERSION = 3  # raise it when tasks or grading change
 UNDETERMINED, CONTRADICTION = "UNDETERMINED", "CONTRADICTION"
 
 
@@ -306,7 +306,8 @@ DAYS = {
 }
 BOXES = {
     "en": {
-        "intro": "The warehouse log covers one week, from Monday to Sunday, it is correct and complete.",
+        "intro": "The warehouse log covers one week, from Monday to Sunday, it is correct and complete. "
+        "On days without an entry nothing happened.",
         "start": "Before Monday there were {n} boxes.",
         "in": "On {day} {n} boxes were delivered.",
         "out": "On {day} {n} boxes were taken away.",
@@ -317,7 +318,8 @@ BOXES = {
         "ask": "How many boxes are there at the end of the week?",
     },
     "de": {
-        "intro": "Das Lagerbuch umfasst eine Woche, von Montag bis Sonntag, es ist richtig und vollständig.",
+        "intro": "Das Lagerbuch umfasst eine Woche, von Montag bis Sonntag, es ist richtig und vollständig. "
+        "An Tagen ohne Eintrag ist nichts passiert.",
         "start": "Vor Montag waren {n} Kisten da.",
         "in": "Am {day} wurden {n} Kisten geliefert.",
         "out": "Am {day} wurden {n} Kisten abgeholt.",
@@ -328,7 +330,8 @@ BOXES = {
         "ask": "Wie viele Kisten sind es am Ende der Woche?",
     },
     "ru": {
-        "intro": "Журнал склада ведётся за одну неделю, с понедельника по воскресенье, он верен и полон.",
+        "intro": "Журнал склада ведётся за одну неделю, с понедельника по воскресенье, он верен и полон. "
+        "В дни без записи ничего не происходило.",
         "start": "До понедельника на складе было коробок: {n}.",
         "in": "{day} привезли коробок: {n}.",
         "out": "{day} увезли коробок: {n}.",
