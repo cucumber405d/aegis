@@ -1,0 +1,6 @@
+= 9 Указатели
+:assembly-docname: part-9-reference
+
+Главы этой части:
+
+* xref:reference/terms.adoc[]

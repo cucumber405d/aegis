@@ -11,4 +11,4 @@ docker compose -f docs/textbook/compose.yaml up -d site    # http://localhost:80
 
 Результат лежит в `docs/textbook/build/site`, PDF - в `aegis/ru/_exports`. Любое предупреждение останавливает сборку.
 
-Требования и содержание: [brief.md](brief.md). Главы пишутся по одной, поэтому в `antora-playbook.yml` стоит `gaps: true`: номер можно пропустить, но не переставить. В готовой книге эту строку надо убрать.
+Требования и содержание: [brief.md](brief.md). Если книга дописывается по одной главе, в `antora-playbook.yml` под `numbering.js` можно на время поставить `gaps: true`: тогда номер разрешено пропустить, но не переставить.

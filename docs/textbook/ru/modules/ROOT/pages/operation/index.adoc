@@ -1,0 +1,7 @@
+= 7 Эксплуатация
+:assembly-docname: part-7-operation
+
+Главы этой части:
+
+* xref:operation/tuning.adoc[]
+* xref:operation/failures.adoc[]

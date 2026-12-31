@@ -59,7 +59,7 @@ include::example$repo/src/aegis/checks.py[tag=no-loop]
 == 4.3.5 Проблемы и решения
 
 .Тонкости проверок
-[%unbreakable,cols="4,5"]
+[cols="4,5"]
 |===
 | Проблема | Решение
 

@@ -35,4 +35,5 @@ ext:
           - src/aegis/**/*.py
           - src/aegis/golden.yaml
           - tests/*.py
+          - .github/workflows/ci.yml
         into: modules/ROOT/examples/repo
