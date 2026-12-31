@@ -42,7 +42,7 @@ def memory_map(total: float, used: float, loaded: Mapping[str, Loaded]) -> list[
 
 
 def screen(report: ScanReport) -> Text:
-    page = _Page()
+    page = Page()
     page.rule("Aegis System Information", "╔", "═", "╗")
     _system(page, report)
     page.rule("Memory")
@@ -57,7 +57,7 @@ def screen(report: ScanReport) -> Text:
     return page.text()
 
 
-class _Page:
+class Page:
     """Lines of equal width inside a double frame."""
 
     def __init__(self) -> None:
@@ -89,11 +89,11 @@ def _gb(value: float | None) -> str:
     return "unknown" if value is None else f"{value:.1f} GB"
 
 
-def _clip(text: str, width: int) -> str:
+def clip(text: str, width: int) -> str:
     return text if len(text) <= width else text[: width - 1] + "…"
 
 
-def _system(page: _Page, report: ScanReport) -> None:
+def _system(page: Page, report: ScanReport) -> None:
     hw = report.hardware
     driver = f", driver {hw.driver}" if hw.driver else ""
     rows = {
@@ -107,7 +107,7 @@ def _system(page: _Page, report: ScanReport) -> None:
         page.row((f"{label:<8}", LABEL), (value, ""))
 
 
-def _memory(page: _Page, report: ScanReport) -> None:
+def _memory(page: Page, report: ScanReport) -> None:
     hw = report.hardware
     if hw.vram_gb is None or hw.vram_used_gb is None:
         page.row(("VRAM    ", LABEL), ("unknown", ""))
@@ -115,14 +115,14 @@ def _memory(page: _Page, report: ScanReport) -> None:
         parts = memory_map(hw.vram_gb, hw.vram_used_gb, report.loaded)
         styles = [MODEL_COLOURS[i % len(MODEL_COLOURS)] for i in range(len(parts) - 2)] + [DIM, DIM]
         chars = ["█"] * (len(parts) - 2) + ["▓", "░"]
-        cells = _cells([p.gb for p in parts], 48)
-        bar = [(char * n, style) for char, n, style in zip(chars, cells, styles, strict=True)]
+        widths = cells([p.gb for p in parts], 48)
+        bar = [(char * n, style) for char, n, style in zip(chars, widths, styles, strict=True)]
         page.row(("VRAM    ", LABEL), *bar, (f"  {hw.vram_used_gb:.1f} of {hw.vram_gb:.1f} GB", YELLOW))
         for part, char, style in zip(parts, chars, styles, strict=True):
             page.row(
                 ("        ", ""),
                 (f"{char} ", style),
-                (f"{_clip(part.name, 34):<35}", ""),
+                (f"{clip(part.name, 34):<35}", ""),
                 (f"{part.gb:5.1f} GB  ", ""),
                 (part.note, YELLOW),
             )
@@ -130,7 +130,7 @@ def _memory(page: _Page, report: ScanReport) -> None:
         page.row(("RAM     ", LABEL), ("unknown", ""))
     else:
         used = hw.ram_gb - hw.ram_free_gb
-        filled, empty = _cells([used, hw.ram_free_gb], 48)
+        filled, empty = cells([used, hw.ram_free_gb], 48)
         page.row(
             ("RAM     ", LABEL),
             ("▓" * filled, DIM),
@@ -139,7 +139,7 @@ def _memory(page: _Page, report: ScanReport) -> None:
         )
 
 
-def _cells(values: list[float], width: int) -> list[int]:
+def cells(values: list[float], width: int) -> list[int]:
     """Split `width` cells in proportion to the values, without losing a cell to rounding."""
     total = sum(values) or 1
     edges, running = [0], 0.0
@@ -149,7 +149,7 @@ def _cells(values: list[float], width: int) -> list[int]:
     return [b - a for a, b in zip(edges, edges[1:], strict=False)]
 
 
-def _models(page: _Page, report: ScanReport) -> None:
+def _models(page: Page, report: ScanReport) -> None:
     page.row((f"{'name':<33}{'size':>8}  {'fits on':<12}{'status'}", LABEL))
     for m in report.models:
         place, style = FIT_STYLE.get(m.fit, ("unknown", DIM))
@@ -158,13 +158,13 @@ def _models(page: _Page, report: ScanReport) -> None:
             status = "not installed"
         text_style = "" if m.installed and m.configured else DIM
         page.row(
-            (f"{_clip(m.id, 32):<33}{m.size_gb:5.1f} GB  ", text_style),
+            (f"{clip(m.id, 32):<33}{m.size_gb:5.1f} GB  ", text_style),
             (f"{place:<12}", style),
             (status, text_style),
         )
 
 
-def _speed(page: _Page, report: ScanReport) -> None:
+def _speed(page: Page, report: ScanReport) -> None:
     if report.bench is None:
         page.row(("Not measured yet.", DIM))
         return
@@ -175,21 +175,21 @@ def _speed(page: _Page, report: ScanReport) -> None:
     best = max((b.gen_tps or 0 for b in measured), default=0) or 1
     for b in report.bench.models:
         if b.gen_tps is None:
-            page.row((f"{_clip(b.id, 17):<18}", ""), ("could not be measured", RED))
+            page.row((f"{clip(b.id, 17):<18}", ""), ("could not be measured", RED))
         else:
             _speed_row(page, b, b.gen_tps, best)
     if report.bench.switch_s is not None:
         page.row(("Loading per request: ", LABEL), (f"{report.bench.switch_s:.1f} s", YELLOW))
 
 
-def _speed_row(page: _Page, b: ModelBench, tps: float, best: float) -> None:
+def _speed_row(page: Page, b: ModelBench, tps: float, best: float) -> None:
     word = verdict(tps)
     style = SPEED_STYLE[word]
     filled = max(1, round(tps / best * 12))
     share = "?" if b.gpu_share is None else f"{b.gpu_share:.0%}"
     window = "?" if b.context is None else f"{b.context:,}"
     page.row(
-        (f"{_clip(b.id, 17):<18}", ""),
+        (f"{clip(b.id, 17):<18}", ""),
         ("█" * filled, style),
         ("░" * (12 - filled) + " ", DIM),
         (f"{tps:5.0f} t/s {word:<5}", style),
@@ -197,7 +197,7 @@ def _speed_row(page: _Page, b: ModelBench, tps: float, best: float) -> None:
     )
 
 
-def _findings(page: _Page, report: ScanReport) -> None:
+def _findings(page: Page, report: ScanReport) -> None:
     for f in report.findings:
         sign, style = SIGNS[f.level]
         for i, line in enumerate(textwrap.wrap(f.text, INNER - 4)):

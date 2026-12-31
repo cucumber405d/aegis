@@ -14,6 +14,7 @@ uv run pytest --snapshot-update                 # после намеренно�
 uv run ruff check . && uv run ruff format .
 uv run aegis                                    # консоль
 uv run aegis scan --bench                       # железо и скорость моделей, нужна Ollama
+uv run aegis test qwen3.5:9b --think off        # достоверность модели, нужна Ollama
 uv run aegis eval                               # точность маршрутизации, нужны Ollama и модель-оценщик
 ```
 

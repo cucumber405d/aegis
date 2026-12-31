@@ -25,6 +25,10 @@ class StateStore:
     def __init__(self, path: Path) -> None:
         self._path = path
 
+    @property
+    def folder(self) -> Path:
+        return self._path.parent
+
     def load(self) -> State:
         try:
             return State.model_validate_json(self._path.read_text(encoding="utf-8"))

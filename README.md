@@ -14,6 +14,7 @@ LLM routing agent. Aegis assesses a prompt and its context, picks the cheapest m
 - **Checks answers** for emptiness, truncation, repetition loops and invalid JSON.
 - **Pulls better local models** from an allowlist. A new model gets traffic only after it passes the test cases.
 - **Scans the machine**: which models fit the GPU, how fast they are, and what to change. Routing uses the result.
+- **Tests a model**: questions with known answers, checked by code, under several temperatures and with thinking on and off. Every number has its margin of error, and no winner is named by chance.
 - **Measures itself**: routing accuracy, and answers compared with "always local" and "always frontier".
 
 ## Quick start

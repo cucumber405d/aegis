@@ -23,8 +23,20 @@ from ..pipeline import Stage
 from ..progress import ProgressModel
 from ..screen import screen
 from ..service import Service
+from ..trust.report import report
+from ..trust.run import Progress, TestRun
 from ..types import AegisError, Attachment, DataClass, ModelStatus, RouteRequest, RunResult
-from .dialogs import Confirm, ErrorBox, FarDialog, SaveDialog, ScanDialog, SettingsDialog, SetupDialog, Viewer
+from .dialogs import (
+    Confirm,
+    ErrorBox,
+    FarDialog,
+    ReportDialog,
+    SaveDialog,
+    ScanDialog,
+    SettingsDialog,
+    SetupDialog,
+    Viewer,
+)
 from .widgets import FarTree, ProgressPanel
 
 log = logging.getLogger("aegis.tui")
@@ -35,7 +47,7 @@ PREVIEW_BYTES = 200_000
 HELP = f"""\
 F1  Help              F6  Save the answer
 F2  Run (Ctrl+Enter)  F7  Scan: what this machine can run
-F3  View last answer  F8  Models: pull, qualify
+F3  View last answer  F8  Models: pull, qualify, test
 F4  Show config       F9  Settings
 F5  Copy the answer   F10 Quit
 Esc Cancel or close
@@ -112,6 +124,7 @@ class AegisApp(App[None]):
         self.last: RunResult | None = None
         self.model_job = ""  # text of a running pull, qualification or measurement
         self.measuring = False
+        self.testing = False
         self.progress_model = ProgressModel(clock)
         self._copy_text = clipboard  # App already has a _clipboard
         self._runs = 0
@@ -204,7 +217,7 @@ class AegisApp(App[None]):
         if self.progress_model.active:
             self.write_log("A request is already running, Esc cancels it.", "#ffff00")
             return
-        if self.measuring:
+        if self.measuring or self.testing:
             self.write_log("A measurement is running, a request now would distort it.", "#ffff00")
             return
         prompt = self.main("#prompt", TextArea).text
@@ -390,6 +403,42 @@ class AegisApp(App[None]):
         else:
             self.model_job, self.measuring = "Measuring", True
             self._bench_worker()
+
+    def start_test(self, model_id: str) -> None:
+        """The quick test. Longer ones run from the command line."""
+        if self.model_job:
+            self.push_screen(ErrorBox(f"Busy: {self.model_job}", "Wait for it, or stop it with Esc in F8."))
+        elif self.progress_model.active:
+            self.push_screen(ErrorBox("A request is running.", "Test when it is done."))
+        else:
+            self.model_job, self.testing = f"Testing {model_id}", True
+            self._test_worker(model_id)
+
+    @work(exclusive=True, group="models")
+    async def _test_worker(self, model_id: str) -> None:
+        def on_answer(step: Progress) -> None:
+            status = f"{step.done}/{step.total} {step.settings.name}, {step.left}"
+            self.progress_model.pull = (model_id, status, step.done * 100 // step.total)
+            self._redraw_progress()
+
+        run: TestRun | None = None
+        try:
+            self.write_log(f"Testing {model_id}. Esc in F8 stops it, the next test continues.", "#00ffff")
+            self.refresh_status()
+            run = await self.service.test(model_id, on_answer)
+        except asyncio.CancelledError:
+            self.write_log("Test stopped, the answers so far are kept.", "#ffff00")
+            raise
+        except AegisError as exc:
+            self.push_screen(ErrorBox(str(exc), exc.hint))
+        finally:
+            self.model_job, self.testing = "", False
+            self.progress_model.pull = None
+            self._redraw_progress()
+            self.refresh_status()
+        if run:
+            self.write_log(f"Test of {model_id} is done: {run.path}", "#00ff00")
+            self.push_screen(ReportDialog("Model test", report(run)))
 
     def _on_bench_step(self, text: str) -> None:
         self.model_job = text

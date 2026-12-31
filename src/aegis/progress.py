@@ -28,7 +28,7 @@ class ProgressModel:
     def __init__(self, clock: Callable[[], float]) -> None:
         self._clock = clock
         self._rows: list[Row] = []
-        self.pull: tuple[str, str, int] | None = None  # model, status, percent
+        self.pull: tuple[str, str, int] | None = None  # running pull or test: model, status, percent
 
     @property
     def active(self) -> bool:

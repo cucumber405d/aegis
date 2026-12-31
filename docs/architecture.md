@@ -30,7 +30,19 @@ request
 
 `golden.yaml` holds labelled requests. `aegis eval` reports under-routing (too weak a model, hurts quality) separately from over-routing (too strong, costs money). Answers are checked for expected facts. The set is small: treat its numbers as a smoke test, and extend it with real requests.
 
+`aegis test` answers another question: how far can one model be trusted, and with which settings? The package `trust/` does it.
+
+- `questions.py` writes documents and tasks from random data, so the right answer is known and the model cannot have seen it. A seed repeats a run exactly.
+- `grade.py` compares values. Numbers, dates and names count in any usual format. No model judges.
+- `stats.py` gives every share its interval and compares settings on the same questions. If the interval of the difference contains zero, the page says so. "Not proven" is not "equal", so it names two settings: the most reliable one and the best clearly faster one, with the possible loss.
+- `run.py` stores every answer in `~/.aegis/tests/` with the build of the model.
+
+The test shows how often a model is right on such tasks. It does not prove a single answer.
+
 ## Not built yet
+
+- Trust label for live answers, with quotes checked against the attached file
+- Test of cloud models with a cost limit
 
 - OpenAI-compatible HTTP endpoint for Athena and other clients
 - LLM judge for answers; it needs hand-labelled answers for calibration first

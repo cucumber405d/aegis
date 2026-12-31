@@ -48,6 +48,8 @@ class Config(Frozen):
             # Ollama forwards "-cloud" models to ollama.com although the server itself is local.
             if m.is_local and m.id.endswith("-cloud"):
                 raise ValueError(f"{m.id} runs in Ollama Cloud and cannot be listed as a local model")
+            if not m.is_local and m.thinking is not None:
+                raise ValueError(f"{m.id}: thinking can only be set for local models")
         assessor = next((m for m in self.models if m.id == self.assessor), None)
         if assessor is None:
             raise ValueError(f"assessor {self.assessor!r} is not in models")

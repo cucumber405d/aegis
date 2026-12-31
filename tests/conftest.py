@@ -9,7 +9,7 @@ import pytest
 
 from aegis.config import Config
 from aegis.hardware import Hardware
-from aegis.ollama import Loaded, Timing
+from aegis.ollama import ChatAnswer, Loaded, ModelDetails, Timing
 from aegis.service import Service
 from aegis.store import StateStore
 from aegis.types import AegisError, Assessment, CallResult, ModelSpec, Provider, TaskType
@@ -73,6 +73,10 @@ class FakeOllama:
         self.slots = 2  # models that fit into memory together
         self.memory: list[str] = []
         self.prompts: list[tuple[str, str]] = []
+        self.answer = lambda prompt, temperature, thinking: "UNKNOWN"
+        self.thinks = True
+        self.digest = "sha256:abc"
+        self.chats = 0
         self.cold_tps = 50.0  # speed of the first run after loading
 
     async def sizes(self) -> dict[str, float]:
@@ -94,6 +98,16 @@ class FakeOllama:
         load = 0.1 if model in self.memory else 3.0
         self.memory = [*(m for m in self.memory if m != model), model][-self.slots :]
         return Timing(load_s=load, prompt_tps=1000, gen_tps=50 if load < 1 else self.cold_tps)
+
+    async def details(self, model: str) -> ModelDetails:
+        return ModelDetails(digest=self.digest, thinks=self.thinks)
+
+    async def chat(self, model, prompt, *, temperature, thinking, seed, max_tokens) -> ChatAnswer:
+        self.chats += 1
+        if self.gate:
+            await self.gate.wait()
+        text = self.answer(prompt, temperature, thinking)
+        return ChatAnswer(text=text, finish="stop", tokens=5, seconds=2 if thinking else 1)
 
     async def unload(self, model: str) -> None:
         self.memory = [m for m in self.memory if m != model]

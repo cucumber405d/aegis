@@ -12,7 +12,16 @@ from aegis.hardware import Hardware
 from aegis.pipeline import Stage
 from aegis.progress import Mark, ProgressModel, bar
 from aegis.tui.app import AegisApp
-from aegis.tui.dialogs import Confirm, ErrorBox, SaveDialog, ScanDialog, SettingsDialog, SetupDialog, Viewer
+from aegis.tui.dialogs import (
+    Confirm,
+    ErrorBox,
+    ReportDialog,
+    SaveDialog,
+    ScanDialog,
+    SettingsDialog,
+    SetupDialog,
+    Viewer,
+)
 from aegis.tui.widgets import FarTree
 from aegis.types import DataClass, ModelStatus
 from conftest import FakeAssessor, FakeCaller, FakeOllama
@@ -311,6 +320,32 @@ async def test_escape_stops_the_measurement_first_and_keeps_the_old_result(make_
         assert app.service.store.load().bench is None
         await pilot.press("escape")
         assert not isinstance(app.screen, ScanDialog)
+
+
+async def test_model_test_runs_from_the_models_dialog(make_app):
+    app = make_app()
+    async with app.run_test(size=SIZE) as pilot:
+        await pilot.press("f8")
+        await until(pilot, lambda: isinstance(app.screen, SetupDialog))
+        await pilot.press("right", "right", "enter")
+        await until(pilot, lambda: isinstance(app.screen, ReportDialog), "the report")
+        assert "Aegis Model Test" in app.screen.content.plain
+        assert not app.testing
+
+
+async def test_escape_stops_a_model_test_and_keeps_the_answers(make_app):
+    ollama = FakeOllama({"tiny"})
+    ollama.gate = asyncio.Event()
+    app = make_app(ollama=ollama)
+    async with app.run_test(size=SIZE) as pilot:
+        await pilot.press("f8")
+        await until(pilot, lambda: isinstance(app.screen, SetupDialog))
+        app.start_test("tiny")
+        await until(pilot, lambda: ollama.chats, "the first question")
+        await pilot.press("escape")
+        await until(pilot, lambda: not app.testing)
+        assert isinstance(app.screen, SetupDialog)
+        assert "answers so far are kept" in logged(app)
 
 
 async def test_copy_and_save(make_app, folder):

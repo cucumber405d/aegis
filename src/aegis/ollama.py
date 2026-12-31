@@ -24,6 +24,18 @@ class Timing(Frozen):
     gen_tps: float
 
 
+class ChatAnswer(Frozen):
+    text: str
+    finish: str | None
+    tokens: int  # reasoning included
+    seconds: float
+
+
+class ModelDetails(Frozen):
+    digest: str  # changes with every new build under the same name
+    thinks: bool
+
+
 class OllamaClient:
     def __init__(self, http: httpx.AsyncClient) -> None:
         self._http = http  # base_url is set by the caller
@@ -90,6 +102,51 @@ class OllamaClient:
             load_s=data.get("load_duration", 0) / 1e9,
             prompt_tps=read / (read_ns / 1e9),
             gen_tps=data["eval_count"] / (gen_ns / 1e9),
+        )
+
+    async def details(self, model: str) -> ModelDetails:
+        try:
+            tags = await self._http.get("/api/tags", timeout=5)
+            digests = {m["name"].removesuffix(":latest"): m["digest"] for m in tags.json()["models"]}
+            show = await self._http.post("/api/show", json={"model": model}, timeout=30)
+            capabilities = show.raise_for_status().json().get("capabilities", [])
+            return ModelDetails(
+                digest=digests[model.removesuffix(":latest")], thinks="thinking" in capabilities
+            )
+        except (httpx.HTTPError, ValueError, KeyError) as exc:
+            raise AegisError(f"Cannot read the details of {model}.", "Check `ollama list`.") from exc
+
+    async def chat(
+        self,
+        model: str,
+        prompt: str,
+        *,
+        temperature: float,
+        thinking: bool | None,
+        seed: int,
+        max_tokens: int,
+    ) -> ChatAnswer:
+        body = {
+            "model": model,
+            "messages": [{"role": "user", "content": prompt}],
+            "stream": False,
+            "options": {"temperature": temperature, "seed": seed, "num_predict": max_tokens},
+        }
+        if thinking is not None:
+            body["think"] = thinking
+        try:
+            response = await self._http.post("/api/chat", json=body, timeout=httpx.Timeout(10, read=900))
+            data = response.json()
+        except (httpx.HTTPError, ValueError) as exc:
+            raise AegisError(f"{model} did not answer: {type(exc).__name__}") from exc
+        if response.status_code >= 400 or "error" in data:
+            raise AegisError(f"{model} failed: {data.get('error', response.status_code)}")
+        return ChatAnswer(
+            text=data.get("message", {}).get("content", ""),
+            finish=data.get("done_reason"),
+            tokens=data.get("eval_count", 0),
+            # Loading is left out: it says nothing about the settings.
+            seconds=(data.get("total_duration", 0) - data.get("load_duration", 0)) / 1e9,
         )
 
     async def unload(self, model: str) -> None:

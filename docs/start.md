@@ -35,6 +35,9 @@ uv run aegis models                             # what is installed
 uv run aegis scan                               # what this machine can run, seconds
 uv run aegis scan --bench                       # measure the installed models, minutes
 uv run aegis route "..."                        # decision only
+uv run aegis test qwen3.5:9b --think off        # can the model be trusted? minutes
+uv run aegis test qwen3.5:9b                    # with thinking, about half an hour
+uv run aegis test qwen3.5:9b --full             # 200 questions with repeats, hours
 uv run aegis run "..." -f notes.md              # confidential: local models only
 uv run aegis run "..." --public                 # cloud allowed
 uv run aegis pull qwen3.5:27b                   # download, test, activate
@@ -56,4 +59,6 @@ uv run aegis eval --answers                     # against baselines, uses paid m
 
 ## Files
 
-`~/.aegis/` (or `AEGIS_HOME`): `config.yaml` (optional, replaces the defaults in `src/aegis/default_config.yaml`), `state.json`, `aegis.log`. Prompts and answers are not logged.
+`~/.aegis/` (or `AEGIS_HOME`): `config.yaml` (optional, replaces the defaults in `src/aegis/default_config.yaml`), `state.json`, `aegis.log`, `tests/` (every answer of a model test). Your prompts and answers are not stored.
+
+A stopped model test continues when the same command runs again.
