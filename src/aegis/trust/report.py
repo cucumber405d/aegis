@@ -28,22 +28,22 @@ def report(run: TestRun) -> Text:
     shown = [by_settings[s] for s in (advice.reliable, advice.fast) if s is not None]
     page = Page()
     page.rule("Aegis Model Test", "╔", "═", "╗")
-    _head(page, run)
+    head(page, run)
     page.rule("Answers")
     _answers(page, summaries)
     page.rule("Trust")
     _trust(page, summaries)
     page.rule("Result")
-    _result(page, run, advice, by_settings)
+    result(page, run, advice, by_settings)
     for summary in shown:
         page.rule(f"By task: {summary.settings.name}")
         _groups(page, summary)
-        _mistakes(page, run, summary.settings)
+        mistakes(page, run, summary.settings)
     page.rule("", "╚", "═", "╝")
     return page.text()
 
 
-def _head(page: Page, run: TestRun) -> None:
+def head(page: Page, run: TestRun) -> None:
     h = run.header
     rows = {
         "Model": f"{h.model}, build {h.digest.removeprefix('sha256:')[:12]}",
@@ -78,7 +78,7 @@ def _trust(page: Page, summaries: list[Summary]) -> None:
         traps = "" if s.traps_caught is None else f"{s.traps_caught:.0%}"
         stable = "" if s.stable is None else f"{s.stable:.0%}"
         page.row((f"{clip(s.settings.name, 23):<24}{trust:<22}{traps:>12}{stable:>15}", ""))
-    _wrapped(
+    wrapped(
         page,
         "In brackets: the range that fits the data with 95% confidence. A trap asks for something "
         "that is not in the document.",
@@ -99,7 +99,7 @@ def _groups(page: Page, s: Summary) -> None:
             )
 
 
-def _result(page: Page, run: TestRun, advice: Advice, by_settings: dict[Settings, Summary]) -> None:
+def result(page: Page, run: TestRun, advice: Advice, by_settings: dict[Settings, Summary]) -> None:
     best = by_settings[advice.reliable]
     against = {c.other: c for c in advice.comparisons}
     page.row(("Most reliable: ", LABEL), (best.settings.name, GREEN))
@@ -109,12 +109,12 @@ def _result(page: Page, run: TestRun, advice: Advice, by_settings: dict[Settings
         times = best.seconds / fast.seconds if fast.seconds else 0
         page.row(("Faster:        ", LABEL), (f"{fast.settings.name}, {times:.0f} times faster", YELLOW))
         page.row(("  config.yaml: ", LABEL), (config_lines(run, fast.settings), ""))
-        _wrapped(
+        wrapped(
             page,
             f"Price of the speed: {c.difference * 100:.0f} points less here, up to {c.high * 100:.0f} are possible.",
         )
     if not advice.comparisons:
-        _wrapped(page, "Only one setting was tested, there is nothing to compare.")
+        wrapped(page, "Only one setting was tested, there is nothing to compare.")
         return
     page.row(("Is the most reliable one really better? Points, 95% range:", LABEL))
     for c in advice.comparisons:
@@ -122,15 +122,15 @@ def _result(page: Page, run: TestRun, advice: Advice, by_settings: dict[Settings
         word, style = ("proven", GREEN) if c.proven else ("not proven", YELLOW)
         page.row((f"  than {clip(c.other.name, 24):<25}{gap:<20}", ""), (word, style))
     if not all(c.proven for c in advice.comparisons):
-        _wrapped(page, "Not proven does not mean equal: more questions narrow the range (--full).", DIM)
+        wrapped(page, "Not proven does not mean equal: more questions narrow the range (--full).", DIM)
     if best.stable_wrong:
         text = (
             f"{best.stable_wrong:.0%} of the questions are wrong in every repeat: asking again does not help."
         )
-        _wrapped(page, text)
+        wrapped(page, text)
 
 
-def _mistakes(page: Page, run: TestRun, settings: Settings) -> None:
+def mistakes(page: Page, run: TestRun, settings: Settings) -> None:
     questions = {q.id: q for q in run.questions}
     bad = {
         r.question: r
@@ -142,7 +142,7 @@ def _mistakes(page: Page, run: TestRun, settings: Settings) -> None:
         return
     for record in list(bad.values())[:MAX_MISTAKES]:
         q = questions[record.question]
-        _wrapped(page, f"{q.group}: {q.ask}")
+        wrapped(page, f"{q.group}: {q.ask}")
         expected = q.accept[0] if q.accept else "not in the document"
         page.row(
             ("   expected ", LABEL),
@@ -161,6 +161,6 @@ def _got(record: Record) -> str:
     return " ".join(lines[-1].split())  # the result of a calculation is on the last line
 
 
-def _wrapped(page: Page, text: str, style: str = "") -> None:
+def wrapped(page: Page, text: str, style: str = "") -> None:
     for line in textwrap.wrap(text, INNER):
         page.row((line, style))

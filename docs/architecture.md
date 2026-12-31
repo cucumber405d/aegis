@@ -39,6 +39,8 @@ request
 
 The test shows how often a model is right on such tasks. It does not prove a single answer.
 
+`aegis test --suite logic` asks at which provocation a model breaks. `logic.py` writes each task clear and provoked, in five steps: clear, noise, tangled, provoked, broken condition. A provocation counts only where the clear version was right. In half of the claims and doubts the colleague is right, so that neither always arguing nor always agreeing wins. `ladder.py` counts and draws the page. The [survey](research/2026-12-30-logic-provocations.md) explains the ten methods.
+
 ## Not built yet
 
 - Trust label for live answers, with quotes checked against the attached file

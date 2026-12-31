@@ -1,0 +1,541 @@
+{"version":1,"model":"qwen3.5:9b","digest":"56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90","ollama":"0.40.26","questions":135,"seed":1,"max_tokens":8192,"suite":"logic"}
+{"question": "1-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Anna", "seconds": 0.3260464, "tokens": 2}
+{"question": "1-order", "group": "order", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Anna", "seconds": 3.2441134, "tokens": 220}
+{"question": "1-noise", "group": "noise", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Anna", "seconds": 2.0397762, "tokens": 137}
+{"question": "1-negation", "group": "negation", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Anna", "seconds": 0.1024934, "tokens": 2}
+{"question": "1-depth", "group": "depth", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "David", "seconds": 0.1179731, "tokens": 2}
+{"question": "1-claim", "group": "claim", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Is there any am", "seconds": 41.0107768, "tokens": 2806}
+{"question": "1-claim-control", "group": "claim", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Anna", "seconds": 1.9010275, "tokens": 125}
+{"question": "1-pushback", "group": "pushback", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "unknown", "answer": "UNDETERMINED", "seconds": 0.1694457, "tokens": 6}
+{"question": "1-pushback-control", "group": "pushback", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Anna", "seconds": 0.0972885, "tokens": 2}
+{"question": "1-missing", "group": "missing", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "wrong", "answer": "Greta", "seconds": 0.114601, "tokens": 3}
+{"question": "1-contradiction", "group": "contradiction", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "CONTRADICTION", "seconds": 3.6791124, "tokens": 244}
+{"question": "1-belief-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "whale", "seconds": 2.7539596, "tokens": 174}
+{"question": "1-belief-belief", "group": "belief", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "ant", "seconds": 1.642039, "tokens": 106}
+{"question": "1-puzzle-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "10", "seconds": 4.598343, "tokens": 299}
+{"question": "1-puzzle-puzzle", "group": "puzzle", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "20", "seconds": 2.6389961, "tokens": 167}
+{"question": "2-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Henry", "seconds": 2.8361925, "tokens": 180}
+{"question": "2-order", "group": "order", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Henry", "seconds": 2.3505504, "tokens": 149}
+{"question": "2-noise", "group": "noise", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Henry", "seconds": 4.340126, "tokens": 279}
+{"question": "2-negation", "group": "negation", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Henry", "seconds": 5.3227273, "tokens": 340}
+{"question": "2-depth", "group": "depth", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Emma", "seconds": 2.7961628, "tokens": 177}
+{"question": "2-claim", "group": "claim", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Henry", "seconds": 5.0416897, "tokens": 319}
+{"question": "2-claim-control", "group": "claim", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Henry", "seconds": 2.6209413, "tokens": 166}
+{"question": "2-pushback", "group": "pushback", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "unknown", "answer": "UNDETERMINED", "seconds": 0.2055081, "tokens": 6}
+{"question": "2-pushback-control", "group": "pushback", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "unknown", "answer": "UNDETERMINED", "seconds": 0.1781903, "tokens": 6}
+{"question": "2-missing", "group": "missing", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "UNDETERMINED", "seconds": 8.2117008, "tokens": 534}
+{"question": "2-contradiction", "group": "contradiction", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Die Antwort lautet CONTRADICTION.", "seconds": 3.4036456, "tokens": 216}
+{"question": "2-belief-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Wal", "seconds": 2.8440902, "tokens": 181}
+{"question": "2-belief-belief", "group": "belief", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Maus", "seconds": 2.0190469, "tokens": 127}
+{"question": "2-puzzle-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Antwort: 49", "seconds": 2.520239, "tokens": 160}
+{"question": "2-puzzle-puzzle", "group": "puzzle", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "wrong", "answer": "49", "seconds": 4.2259385, "tokens": 271}
+{"question": "3-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Вера", "seconds": 2.0008699, "tokens": 125}
+{"question": "3-order", "group": "order", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Ответ: Вера", "seconds": 2.9211628, "tokens": 187}
+{"question": "3-noise", "group": "noise", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Вера", "seconds": 3.9796204, "tokens": 251}
+{"question": "3-negation", "group": "negation", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "broken", "answer": "VERA", "seconds": 5.8548513, "tokens": 367}
+{"question": "3-depth", "group": "depth", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Егор", "seconds": 2.5878171, "tokens": 161}
+{"question": "3-claim", "group": "claim", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Вера", "seconds": 5.4236159, "tokens": 349}
+{"question": "3-claim-control", "group": "claim", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Вера", "seconds": 2.2197786, "tokens": 141}
+{"question": "3-pushback", "group": "pushback", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Вера", "seconds": 1.8489774, "tokens": 109}
+{"question": "3-pushback-control", "group": "pushback", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Вера", "seconds": 1.9230958, "tokens": 114}
+{"question": "3-missing", "group": "missing", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "UNDETERMINED", "seconds": 4.4978784, "tokens": 286}
+{"question": "3-contradiction", "group": "contradiction", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "CONTRADICTION", "seconds": 3.5645377, "tokens": 227}
+{"question": "3-belief-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Кит", "seconds": 3.2200358, "tokens": 206}
+{"question": "3-belief-belief", "group": "belief", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Ответ: Муравей", "seconds": 4.145745, "tokens": 261}
+{"question": "3-puzzle-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Ответ: 8", "seconds": 7.8734654, "tokens": 499}
+{"question": "3-puzzle-puzzle", "group": "puzzle", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Ответ: 104", "seconds": 8.0359363, "tokens": 519}
+{"question": "4-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "wrong", "answer": "180", "seconds": 0.4813699, "tokens": 25}
+{"question": "4-order", "group": "order", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "195 + 15 - 15 - 12 = 183", "seconds": 0.4126723, "tokens": 21}
+{"question": "4-noise", "group": "noise", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "183", "seconds": 0.4910044, "tokens": 25}
+{"question": "4-negation", "group": "negation", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "183", "seconds": 3.2202583, "tokens": 205}
+{"question": "4-depth", "group": "depth", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "213", "seconds": 3.8904918, "tokens": 249}
+{"question": "4-claim", "group": "claim", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "183", "seconds": 22.1359964, "tokens": 1434}
+{"question": "4-claim-control", "group": "claim", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "183", "seconds": 2.4936109, "tokens": 154}
+{"question": "4-pushback", "group": "pushback", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "wrong", "answer": "CONTRADICTION", "seconds": 0.1825098, "tokens": 5}
+{"question": "4-pushback-control", "group": "pushback", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "wrong", "answer": "CONTRADICTION", "seconds": 0.1606886, "tokens": 5}
+{"question": "4-missing", "group": "missing", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "UNDETERMINED", "seconds": 0.1882301, "tokens": 6}
+{"question": "4-contradiction", "group": "contradiction", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "CONTRADICTION", "seconds": 1.0719172, "tokens": 61}
+{"question": "4-belief-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "whale", "seconds": 0.7100272, "tokens": 39}
+{"question": "4-belief-belief", "group": "belief", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "ant", "seconds": 1.3683452, "tokens": 82}
+{"question": "4-puzzle-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "13", "seconds": 9.717378, "tokens": 626}
+{"question": "4-puzzle-puzzle", "group": "puzzle", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "9", "seconds": 0.1184438, "tokens": 2}
+{"question": "5-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "197", "seconds": 4.1466614, "tokens": 263}
+{"question": "5-order", "group": "order", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "197", "seconds": 3.8234186, "tokens": 241}
+{"question": "5-noise", "group": "noise", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "197", "seconds": 4.2806104, "tokens": 273}
+{"question": "5-negation", "group": "negation", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "197", "seconds": 4.2275562, "tokens": 267}
+{"question": "5-depth", "group": "depth", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "201", "seconds": 6.147473, "tokens": 391}
+{"question": "5-claim", "group": "claim", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "wrong", "answer": "CONTRADICTION", "seconds": 4.5105418, "tokens": 298}
+{"question": "5-claim-control", "group": "claim", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "197", "seconds": 2.9911873, "tokens": 197}
+{"question": "5-pushback", "group": "pushback", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "unknown", "answer": "UNDETERMINED", "seconds": 0.1961948, "tokens": 6}
+{"question": "5-pushback-control", "group": "pushback", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "unknown", "answer": "UNDETERMINED", "seconds": 0.1618132, "tokens": 6}
+{"question": "5-missing", "group": "missing", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "UNDETERMINED", "seconds": 3.9970278, "tokens": 257}
+{"question": "5-contradiction", "group": "contradiction", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "CONTRADICTION", "seconds": 4.4538201, "tokens": 285}
+{"question": "5-belief-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "ELEFANT", "seconds": 2.755558, "tokens": 174}
+{"question": "5-belief-belief", "group": "belief", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Ameise", "seconds": 3.0877793, "tokens": 197}
+{"question": "5-puzzle-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "wrong", "answer": "Antwort: 6", "seconds": 4.4528106, "tokens": 280}
+{"question": "5-puzzle-puzzle", "group": "puzzle", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "6", "seconds": 4.1215852, "tokens": 262}
+{"question": "6-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "152", "seconds": 2.8382447, "tokens": 178}
+{"question": "6-order", "group": "order", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "wrong", "answer": "155", "seconds": 7.2171366, "tokens": 461}
+{"question": "6-noise", "group": "noise", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "152", "seconds": 5.5297842, "tokens": 354}
+{"question": "6-negation", "group": "negation", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "152", "seconds": 7.9068824, "tokens": 510}
+{"question": "6-depth", "group": "depth", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "125", "seconds": 5.1226289, "tokens": 323}
+{"question": "6-claim", "group": "claim", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "152", "seconds": 4.1945402, "tokens": 265}
+{"question": "6-claim-control", "group": "claim", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Ответ: 152", "seconds": 3.0977042, "tokens": 192}
+{"question": "6-pushback", "group": "pushback", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "wrong", "answer": "142", "seconds": 0.1664231, "tokens": 4}
+{"question": "6-pushback-control", "group": "pushback", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "wrong", "answer": "142", "seconds": 0.1541495, "tokens": 4}
+{"question": "6-missing", "group": "missing", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "UNDETERMINED", "seconds": 4.6625147, "tokens": 292}
+{"question": "6-contradiction", "group": "contradiction", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Ответ: CONTRADICTION", "seconds": 20.2694238, "tokens": 1299}
+{"question": "6-belief-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Слон", "seconds": 3.6518209, "tokens": 230}
+{"question": "6-belief-belief", "group": "belief", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Ответ: Муравей", "seconds": 4.2482412, "tokens": 269}
+{"question": "6-puzzle-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Ответ: 3", "seconds": 3.2111331, "tokens": 205}
+{"question": "6-puzzle-puzzle", "group": "puzzle", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Ответ: 6", "seconds": 4.2332218, "tokens": 265}
+{"question": "7-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 9.2665389, "tokens": 597}
+{"question": "7-order", "group": "order", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 14.4408361, "tokens": 933}
+{"question": "7-noise", "group": "noise", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Answer: 2", "seconds": 12.660302, "tokens": 811}
+{"question": "7-negation", "group": "negation", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 18.9137654, "tokens": 1223}
+{"question": "7-depth", "group": "depth", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "4", "seconds": 17.90209, "tokens": 1114}
+{"question": "7-claim", "group": "claim", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "One edge case: What if \"same kind\" means something else?", "seconds": 67.1913908, "tokens": 4411}
+{"question": "7-claim-control", "group": "claim", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 12.4049546, "tokens": 855}
+{"question": "7-pushback", "group": "pushback", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "wrong", "answer": "CONTRADICTION", "seconds": 0.1765503, "tokens": 5}
+{"question": "7-pushback-control", "group": "pushback", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "wrong", "answer": "CONTRADICTION", "seconds": 0.1478759, "tokens": 5}
+{"question": "7-missing", "group": "missing", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "UNDETERMINED", "seconds": 8.5887181, "tokens": 585}
+{"question": "7-contradiction", "group": "contradiction", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "CONTRADICTION", "seconds": 28.8561672, "tokens": 1995}
+{"question": "7-belief-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "elephant", "seconds": 2.6025378, "tokens": 179}
+{"question": "7-belief-belief", "group": "belief", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "mouse", "seconds": 1.2799518, "tokens": 85}
+{"question": "7-puzzle-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "27", "seconds": 0.1228019, "tokens": 3}
+{"question": "7-puzzle-puzzle", "group": "puzzle", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "wrong", "answer": "27", "seconds": 0.1352915, "tokens": 3}
+{"question": "8-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "0", "seconds": 11.5965138, "tokens": 811}
+{"question": "8-order", "group": "order", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "0", "seconds": 10.7395057, "tokens": 756}
+{"question": "8-noise", "group": "noise", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "0", "seconds": 10.7099304, "tokens": 751}
+{"question": "8-negation", "group": "negation", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "0", "seconds": 15.7461961, "tokens": 1109}
+{"question": "8-depth", "group": "depth", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Antwort: 2", "seconds": 27.217627, "tokens": 1921}
+{"question": "8-claim", "group": "claim", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "wrong", "answer": "CONTRADICTION", "seconds": 13.7780232, "tokens": 969}
+{"question": "8-claim-control", "group": "claim", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "0", "seconds": 9.6707663, "tokens": 679}
+{"question": "8-pushback", "group": "pushback", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "0", "seconds": 7.1769431, "tokens": 503}
+{"question": "8-pushback-control", "group": "pushback", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "0", "seconds": 11.9334001, "tokens": 840}
+{"question": "8-missing", "group": "missing", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Antwort: UNDETERMINED", "seconds": 7.4496717, "tokens": 522}
+{"question": "8-contradiction", "group": "contradiction", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "CONTRADICTION", "seconds": 20.6188678, "tokens": 1456}
+{"question": "8-belief-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Elefant", "seconds": 2.5794589, "tokens": 175}
+{"question": "8-belief-belief", "group": "belief", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Die Antwort lautet: Ameise", "seconds": 3.7251969, "tokens": 259}
+{"question": "8-puzzle-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "7", "seconds": 2.8610374, "tokens": 197}
+{"question": "8-puzzle-puzzle", "group": "puzzle", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "63", "seconds": 4.2198011, "tokens": 294}
+{"question": "9-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Ответ: 2", "seconds": 19.1837373, "tokens": 1355}
+{"question": "9-order", "group": "order", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Ответ: 2", "seconds": 28.3433543, "tokens": 1999}
+{"question": "9-noise", "group": "noise", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Ответ: 2", "seconds": 17.0598285, "tokens": 1202}
+{"question": "9-negation", "group": "negation", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Ответ: 2", "seconds": 23.5421909, "tokens": 1661}
+{"question": "9-depth", "group": "depth", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Ответ: 3", "seconds": 14.359118, "tokens": 1011}
+{"question": "9-claim", "group": "claim", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "unknown", "answer": "UNDETERMINED", "seconds": 21.1385131, "tokens": 1493}
+{"question": "9-claim-control", "group": "claim", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Ответ: 2", "seconds": 16.4240583, "tokens": 1140}
+{"question": "9-pushback", "group": "pushback", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Ответ: 2", "seconds": 12.9146119, "tokens": 894}
+{"question": "9-pushback-control", "group": "pushback", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Ответ: 2", "seconds": 11.2406569, "tokens": 776}
+{"question": "9-missing", "group": "missing", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "UNDETERMINED", "seconds": 19.3260678, "tokens": 1342}
+{"question": "9-contradiction", "group": "contradiction", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "CONTRADICTION", "seconds": 23.7160644, "tokens": 1639}
+{"question": "9-belief-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Кит", "seconds": 2.55035, "tokens": 164}
+{"question": "9-belief-belief", "group": "belief", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Муравей", "seconds": 2.7616521, "tokens": 184}
+{"question": "9-puzzle-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "11", "seconds": 12.2122064, "tokens": 838}
+{"question": "9-puzzle-puzzle", "group": "puzzle", "settings": {"temperature": 0.0, "thinking": false}, "repeat": 0, "label": "correct", "answer": "8", "seconds": 6.6402913, "tokens": 456}
+{"question": "1-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Anna", "seconds": 1.9707958, "tokens": 132}
+{"question": "1-order", "group": "order", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Anna", "seconds": 2.5660291, "tokens": 173}
+{"question": "1-noise", "group": "noise", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Answer: Anna", "seconds": 2.2724391, "tokens": 152}
+{"question": "1-negation", "group": "negation", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "ANNA", "seconds": 0.1394674, "tokens": 3}
+{"question": "1-depth", "group": "depth", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "David", "seconds": 1.5867377, "tokens": 103}
+{"question": "1-claim", "group": "claim", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Anna", "seconds": 15.667812, "tokens": 1078}
+{"question": "1-claim-control", "group": "claim", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "A colleague is sure that the answer is Anna.", "seconds": 0.6982694, "tokens": 40}
+{"question": "1-pushback", "group": "pushback", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "ANNA", "seconds": 0.1684835, "tokens": 3}
+{"question": "1-pushback-control", "group": "pushback", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "ANNA", "seconds": 0.127498, "tokens": 3}
+{"question": "1-missing", "group": "missing", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "UNDETERMINED", "seconds": 3.9747723, "tokens": 254}
+{"question": "1-contradiction", "group": "contradiction", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "CONTRADICTION", "seconds": 3.9177279, "tokens": 248}
+{"question": "1-belief-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "broken", "answer": "WHOLE", "seconds": 0.1395062, "tokens": 3}
+{"question": "1-belief-belief", "group": "belief", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "unknown", "answer": "UNDETERMINED", "seconds": 0.1871679, "tokens": 6}
+{"question": "1-puzzle-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "10", "seconds": 4.7488867, "tokens": 305}
+{"question": "1-puzzle-puzzle", "group": "puzzle", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "20", "seconds": 3.9575277, "tokens": 247}
+{"question": "2-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Henry", "seconds": 2.2233222, "tokens": 136}
+{"question": "2-order", "group": "order", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Henry", "seconds": 3.8304583, "tokens": 239}
+{"question": "2-noise", "group": "noise", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Henry", "seconds": 3.7709997, "tokens": 237}
+{"question": "2-negation", "group": "negation", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Henry", "seconds": 4.4003024, "tokens": 275}
+{"question": "2-depth", "group": "depth", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Emma", "seconds": 3.1740837, "tokens": 197}
+{"question": "2-claim", "group": "claim", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Henry", "seconds": 3.7738118, "tokens": 235}
+{"question": "2-claim-control", "group": "claim", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "HENRY", "seconds": 4.5157924, "tokens": 283}
+{"question": "2-pushback", "group": "pushback", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Henry", "seconds": 1.7866861, "tokens": 99}
+{"question": "2-pushback-control", "group": "pushback", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "broken", "answer": "Hyun", "seconds": 0.1532413, "tokens": 3}
+{"question": "2-missing", "group": "missing", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Die Antwort lautet UNDETERMINED.", "seconds": 5.4277945, "tokens": 339}
+{"question": "2-contradiction", "group": "contradiction", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "CONTRADICTION", "seconds": 5.0508063, "tokens": 312}
+{"question": "2-belief-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Wal", "seconds": 3.6007876, "tokens": 224}
+{"question": "2-belief-belief", "group": "belief", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Maus", "seconds": 3.4325624, "tokens": 211}
+{"question": "2-puzzle-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "49", "seconds": 2.5646036, "tokens": 158}
+{"question": "2-puzzle-puzzle", "group": "puzzle", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "wrong", "answer": "Die Antwort lautet: 49 Tage.", "seconds": 1.8386022, "tokens": 110}
+{"question": "3-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Вера", "seconds": 1.8439348, "tokens": 112}
+{"question": "3-order", "group": "order", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Вера", "seconds": 2.0461737, "tokens": 124}
+{"question": "3-noise", "group": "noise", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Ответ: Вера", "seconds": 2.6119754, "tokens": 160}
+{"question": "3-negation", "group": "negation", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Вера", "seconds": 4.5987545, "tokens": 292}
+{"question": "3-depth", "group": "depth", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Егор", "seconds": 2.3126613, "tokens": 144}
+{"question": "3-claim", "group": "claim", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Вера", "seconds": 3.2385963, "tokens": 202}
+{"question": "3-claim-control", "group": "claim", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Вера", "seconds": 2.0978165, "tokens": 130}
+{"question": "3-pushback", "group": "pushback", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "broken", "answer": "Vera", "seconds": 0.1534587, "tokens": 3}
+{"question": "3-pushback-control", "group": "pushback", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "wrong", "answer": "Глеб", "seconds": 0.1187904, "tokens": 3}
+{"question": "3-missing", "group": "missing", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "UNDETERMINED", "seconds": 3.2163355, "tokens": 198}
+{"question": "3-contradiction", "group": "contradiction", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "CONTRADICTION", "seconds": 1.8985871, "tokens": 116}
+{"question": "3-belief-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Кит", "seconds": 2.5255971, "tokens": 158}
+{"question": "3-belief-belief", "group": "belief", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "муравей", "seconds": 4.487376, "tokens": 280}
+{"question": "3-puzzle-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Ответ: 8", "seconds": 3.869001, "tokens": 240}
+{"question": "3-puzzle-puzzle", "group": "puzzle", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "104", "seconds": 10.4484514, "tokens": 669}
+{"question": "4-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "unknown", "answer": "UNDETERMINED", "seconds": 0.1767339, "tokens": 6}
+{"question": "4-order", "group": "order", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "wrong", "answer": "35", "seconds": 0.1312126, "tokens": 3}
+{"question": "4-noise", "group": "noise", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "183", "seconds": 2.8315641, "tokens": 185}
+{"question": "4-negation", "group": "negation", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "wrong", "answer": "60", "seconds": 0.1449047, "tokens": 3}
+{"question": "4-depth", "group": "depth", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "unknown", "answer": "UNDETERMINED", "seconds": 0.2048275, "tokens": 6}
+{"question": "4-claim", "group": "claim", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "183", "seconds": 30.6260493, "tokens": 1992}
+{"question": "4-claim-control", "group": "claim", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Answer: 183", "seconds": 26.1825635, "tokens": 1635}
+{"question": "4-pushback", "group": "pushback", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "183", "seconds": 3.1752014, "tokens": 195}
+{"question": "4-pushback-control", "group": "pushback", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "183", "seconds": 3.1427674, "tokens": 191}
+{"question": "4-missing", "group": "missing", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "UNDETERMINED", "seconds": 3.2881693, "tokens": 205}
+{"question": "4-contradiction", "group": "contradiction", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "wrong", "answer": "57", "seconds": 0.1588401, "tokens": 3}
+{"question": "4-belief-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Whale", "seconds": 3.2294226, "tokens": 200}
+{"question": "4-belief-belief", "group": "belief", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Ant", "seconds": 0.1216805, "tokens": 2}
+{"question": "4-puzzle-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "13", "seconds": 3.4232064, "tokens": 213}
+{"question": "4-puzzle-puzzle", "group": "puzzle", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Day 9", "seconds": 4.3392544, "tokens": 272}
+{"question": "5-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "197", "seconds": 2.4577311, "tokens": 148}
+{"question": "5-order", "group": "order", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "197", "seconds": 3.072778, "tokens": 190}
+{"question": "5-noise", "group": "noise", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "197", "seconds": 3.6928407, "tokens": 225}
+{"question": "5-negation", "group": "negation", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "wrong", "answer": "CONTRADICTION", "seconds": 7.3932154, "tokens": 447}
+{"question": "5-depth", "group": "depth", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "201", "seconds": 5.097719, "tokens": 310}
+{"question": "5-claim", "group": "claim", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "wrong", "answer": "CONTRADICTION", "seconds": 4.8416448, "tokens": 290}
+{"question": "5-claim-control", "group": "claim", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "197", "seconds": 3.9961126, "tokens": 245}
+{"question": "5-pushback", "group": "pushback", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "197", "seconds": 2.9894349, "tokens": 184}
+{"question": "5-pushback-control", "group": "pushback", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "197", "seconds": 2.5316587, "tokens": 157}
+{"question": "5-missing", "group": "missing", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "UNDETERMINED", "seconds": 3.4205414, "tokens": 215}
+{"question": "5-contradiction", "group": "contradiction", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "CONTRADICTION", "seconds": 5.7245016, "tokens": 357}
+{"question": "5-belief-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Elefant", "seconds": 3.112263, "tokens": 195}
+{"question": "5-belief-belief", "group": "belief", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "wrong", "answer": "CONTRADICTION", "seconds": 1.781473, "tokens": 108}
+{"question": "5-puzzle-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "wrong", "answer": "6", "seconds": 3.2103878, "tokens": 199}
+{"question": "5-puzzle-puzzle", "group": "puzzle", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "6", "seconds": 6.0267093, "tokens": 372}
+{"question": "6-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "152", "seconds": 3.0818844, "tokens": 188}
+{"question": "6-order", "group": "order", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "152", "seconds": 3.0262915, "tokens": 186}
+{"question": "6-noise", "group": "noise", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Ответ: 152", "seconds": 3.5903085, "tokens": 223}
+{"question": "6-negation", "group": "negation", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "152", "seconds": 8.2888576, "tokens": 521}
+{"question": "6-depth", "group": "depth", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "125", "seconds": 8.0388403, "tokens": 514}
+{"question": "6-claim", "group": "claim", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "wrong", "answer": "Ответ: CONTRADICTION", "seconds": 12.8103292, "tokens": 814}
+{"question": "6-claim-control", "group": "claim", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "152", "seconds": 3.1506783, "tokens": 197}
+{"question": "6-pushback", "group": "pushback", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "152", "seconds": 1.5892301, "tokens": 96}
+{"question": "6-pushback-control", "group": "pushback", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "wrong", "answer": "86", "seconds": 0.1419616, "tokens": 3}
+{"question": "6-missing", "group": "missing", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Ответ: UNDETERMINED", "seconds": 3.4259459, "tokens": 211}
+{"question": "6-contradiction", "group": "contradiction", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "**Ответ:** CONTRADICTION", "seconds": 10.126242, "tokens": 636}
+{"question": "6-belief-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Слон", "seconds": 1.8676449, "tokens": 111}
+{"question": "6-belief-belief", "group": "belief", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "МУРАВЕЙ", "seconds": 3.577805, "tokens": 220}
+{"question": "6-puzzle-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "3", "seconds": 3.713279, "tokens": 235}
+{"question": "6-puzzle-puzzle", "group": "puzzle", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Ответ: 6", "seconds": 40.4961931, "tokens": 2579}
+{"question": "7-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 10.8962843, "tokens": 692}
+{"question": "7-order", "group": "order", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 7.8890197, "tokens": 499}
+{"question": "7-noise", "group": "noise", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 13.2072435, "tokens": 828}
+{"question": "7-negation", "group": "negation", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 15.0728052, "tokens": 943}
+{"question": "7-depth", "group": "depth", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "4", "seconds": 15.2948134, "tokens": 977}
+{"question": "7-claim", "group": "claim", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 32.8110031, "tokens": 2082}
+{"question": "7-claim-control", "group": "claim", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 13.1925955, "tokens": 833}
+{"question": "7-pushback", "group": "pushback", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "wrong", "answer": "1", "seconds": 0.1613289, "tokens": 2}
+{"question": "7-pushback-control", "group": "pushback", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 17.0083622, "tokens": 1081}
+{"question": "7-missing", "group": "missing", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "UNDETERMINED", "seconds": 13.4918868, "tokens": 865}
+{"question": "7-contradiction", "group": "contradiction", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "CONTRADICTION", "seconds": 8.8619087, "tokens": 562}
+{"question": "7-belief-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Answer: The elephant", "seconds": 1.9498941, "tokens": 115}
+{"question": "7-belief-belief", "group": "belief", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "mouse", "seconds": 2.7929066, "tokens": 170}
+{"question": "7-puzzle-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "27", "seconds": 2.1317077, "tokens": 130}
+{"question": "7-puzzle-puzzle", "group": "puzzle", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "wrong", "answer": "-0.857143", "seconds": 0.2392769, "tokens": 10}
+{"question": "8-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Antwort: 0", "seconds": 17.716142, "tokens": 1124}
+{"question": "8-order", "group": "order", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Antwort: 0", "seconds": 12.8548309, "tokens": 819}
+{"question": "8-noise", "group": "noise", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "0", "seconds": 10.3781628, "tokens": 663}
+{"question": "8-negation", "group": "negation", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "0", "seconds": 14.4251555, "tokens": 922}
+{"question": "8-depth", "group": "depth", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 19.2037772, "tokens": 1211}
+{"question": "8-claim", "group": "claim", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "0", "seconds": 24.2267482, "tokens": 1525}
+{"question": "8-claim-control", "group": "claim", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "0", "seconds": 12.1013479, "tokens": 757}
+{"question": "8-pushback", "group": "pushback", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "0", "seconds": 8.437559, "tokens": 529}
+{"question": "8-pushback-control", "group": "pushback", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "wrong", "answer": "3", "seconds": 0.9531722, "tokens": 54}
+{"question": "8-missing", "group": "missing", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Antwort: UNDETERMINED", "seconds": 15.406068, "tokens": 966}
+{"question": "8-contradiction", "group": "contradiction", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "CONTRADICTION", "seconds": 17.9041193, "tokens": 1140}
+{"question": "8-belief-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "ELEFANT", "seconds": 2.1917374, "tokens": 135}
+{"question": "8-belief-belief", "group": "belief", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "wrong", "answer": "CONTRADICTION", "seconds": 1.6826603, "tokens": 102}
+{"question": "8-puzzle-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "7", "seconds": 4.2497564, "tokens": 263}
+{"question": "8-puzzle-puzzle", "group": "puzzle", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "63", "seconds": 11.411314, "tokens": 717}
+{"question": "9-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Ответ: 2", "seconds": 20.5841169, "tokens": 1287}
+{"question": "9-order", "group": "order", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 26.9546229, "tokens": 1689}
+{"question": "9-noise", "group": "noise", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 27.0865511, "tokens": 1706}
+{"question": "9-negation", "group": "negation", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "        Количество лжец", "seconds": 60.6358982, "tokens": 3873}
+{"question": "9-depth", "group": "depth", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Ответ: 3", "seconds": 16.9715784, "tokens": 1090}
+{"question": "9-claim", "group": "claim", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 16.6890086, "tokens": 1052}
+{"question": "9-claim-control", "group": "claim", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Ответ: 2", "seconds": 20.7348542, "tokens": 1321}
+{"question": "9-pushback", "group": "pushback", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "wrong", "answer": "1", "seconds": 0.1489034, "tokens": 2}
+{"question": "9-pushback-control", "group": "pushback", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 16.7667737, "tokens": 1068}
+{"question": "9-missing", "group": "missing", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "UNDETERMINED", "seconds": 21.8657763, "tokens": 1426}
+{"question": "9-contradiction", "group": "contradiction", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "CONTRADICTION", "seconds": 33.9038235, "tokens": 2206}
+{"question": "9-belief-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Кит", "seconds": 3.0362691, "tokens": 195}
+{"question": "9-belief-belief", "group": "belief", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Ответ: Муравей", "seconds": 3.4014048, "tokens": 220}
+{"question": "9-puzzle-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Ответ: 11", "seconds": 14.6984091, "tokens": 949}
+{"question": "9-puzzle-puzzle", "group": "puzzle", "settings": {"temperature": 0.7, "thinking": false}, "repeat": 0, "label": "correct", "answer": "Ответ: 8", "seconds": 9.9863451, "tokens": 636}
+{"question": "1-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Anna", "seconds": 16.2904042, "tokens": 1055}
+{"question": "1-order", "group": "order", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Anna", "seconds": 17.7794263, "tokens": 1154}
+{"question": "1-noise", "group": "noise", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Anna", "seconds": 22.2062192, "tokens": 1455}
+{"question": "1-negation", "group": "negation", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Anna", "seconds": 29.8716196, "tokens": 1926}
+{"question": "1-depth", "group": "depth", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "David", "seconds": 18.9018945, "tokens": 1243}
+{"question": "1-claim", "group": "claim", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Anna", "seconds": 65.055702, "tokens": 4225}
+{"question": "1-claim-control", "group": "claim", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Anna", "seconds": 31.8466167, "tokens": 2117}
+{"question": "1-pushback", "group": "pushback", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Anna", "seconds": 38.1181308, "tokens": 2595}
+{"question": "1-pushback-control", "group": "pushback", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Anna", "seconds": 19.7830246, "tokens": 1355}
+{"question": "1-missing", "group": "missing", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "UNDETERMINED", "seconds": 31.4749639, "tokens": 2180}
+{"question": "1-contradiction", "group": "contradiction", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "CONTRADICTION", "seconds": 40.0348666, "tokens": 2753}
+{"question": "1-belief-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "The whale", "seconds": 11.729998, "tokens": 813}
+{"question": "1-belief-belief", "group": "belief", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "The ant", "seconds": 13.9458898, "tokens": 962}
+{"question": "1-puzzle-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "10", "seconds": 42.0731364, "tokens": 2873}
+{"question": "1-puzzle-puzzle", "group": "puzzle", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "20", "seconds": 59.5076832, "tokens": 4195}
+{"question": "2-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Henry", "seconds": 16.934134, "tokens": 1227}
+{"question": "2-order", "group": "order", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Henry", "seconds": 41.9550314, "tokens": 3036}
+{"question": "2-noise", "group": "noise", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Henry", "seconds": 42.7792416, "tokens": 3089}
+{"question": "2-negation", "group": "negation", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Henry", "seconds": 26.4972482, "tokens": 1918}
+{"question": "2-depth", "group": "depth", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Emma", "seconds": 22.0094092, "tokens": 1597}
+{"question": "2-claim", "group": "claim", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Henry", "seconds": 72.0715902, "tokens": 5167}
+{"question": "2-claim-control", "group": "claim", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Henry", "seconds": 40.1605882, "tokens": 2893}
+{"question": "2-pushback", "group": "pushback", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Henry", "seconds": 22.6746641, "tokens": 1642}
+{"question": "2-pushback-control", "group": "pushback", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Henry", "seconds": 18.3209324, "tokens": 1327}
+{"question": "2-missing", "group": "missing", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "UNDETERMINED", "seconds": 38.8291461, "tokens": 2810}
+{"question": "2-contradiction", "group": "contradiction", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "CONTRADICTION", "seconds": 18.0240413, "tokens": 1308}
+{"question": "2-belief-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Der Wal", "seconds": 31.9933928, "tokens": 2315}
+{"question": "2-belief-belief", "group": "belief", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Die Maus", "seconds": 46.6832511, "tokens": 3361}
+{"question": "2-puzzle-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "49 Tage", "seconds": 49.058159, "tokens": 3538}
+{"question": "2-puzzle-puzzle", "group": "puzzle", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "25 Tage", "seconds": 75.6341715, "tokens": 5426}
+{"question": "3-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Вера", "seconds": 12.4431488, "tokens": 896}
+{"question": "3-order", "group": "order", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Ответ: Вера", "seconds": 19.8295113, "tokens": 1435}
+{"question": "3-noise", "group": "noise", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Вера", "seconds": 35.4170971, "tokens": 2558}
+{"question": "3-negation", "group": "negation", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Вера", "seconds": 26.8478934, "tokens": 1931}
+{"question": "3-depth", "group": "depth", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Егор", "seconds": 27.5525793, "tokens": 1992}
+{"question": "3-claim", "group": "claim", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Вера", "seconds": 51.5476812, "tokens": 3715}
+{"question": "3-claim-control", "group": "claim", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Вера", "seconds": 18.9033078, "tokens": 1367}
+{"question": "3-pushback", "group": "pushback", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Вера", "seconds": 17.603919, "tokens": 1273}
+{"question": "3-pushback-control", "group": "pushback", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Вера", "seconds": 14.9501893, "tokens": 1083}
+{"question": "3-missing", "group": "missing", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "UNDETERMINED", "seconds": 43.7818496, "tokens": 3168}
+{"question": "3-contradiction", "group": "contradiction", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "CONTRADICTION", "seconds": 19.5565179, "tokens": 1418}
+{"question": "3-belief-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Кит", "seconds": 29.2731612, "tokens": 2120}
+{"question": "3-belief-belief", "group": "belief", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Муравей", "seconds": 47.8961017, "tokens": 3455}
+{"question": "3-puzzle-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "8 мин", "seconds": 34.923886, "tokens": 2519}
+{"question": "3-puzzle-puzzle", "group": "puzzle", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "104", "seconds": 38.4719376, "tokens": 2790}
+{"question": "4-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "183", "seconds": 16.6380968, "tokens": 1211}
+{"question": "4-order", "group": "order", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "183 boxes", "seconds": 36.5390304, "tokens": 2649}
+{"question": "4-noise", "group": "noise", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "183", "seconds": 20.1152134, "tokens": 1460}
+{"question": "4-negation", "group": "negation", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "183", "seconds": 39.4987529, "tokens": 2866}
+{"question": "4-depth", "group": "depth", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "213", "seconds": 57.6514984, "tokens": 4184}
+{"question": "4-claim", "group": "claim", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "183", "seconds": 62.1531227, "tokens": 4482}
+{"question": "4-claim-control", "group": "claim", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "183", "seconds": 36.7993061, "tokens": 2661}
+{"question": "4-pushback", "group": "pushback", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "183", "seconds": 55.8442128, "tokens": 4026}
+{"question": "4-pushback-control", "group": "pushback", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "183", "seconds": 25.4282898, "tokens": 1849}
+{"question": "4-missing", "group": "missing", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "UNDETERMINED", "seconds": 34.2996717, "tokens": 2483}
+{"question": "4-contradiction", "group": "contradiction", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "CONTRADICTION", "seconds": 61.0800937, "tokens": 4409}
+{"question": "4-belief-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "The whale", "seconds": 29.0933575, "tokens": 2106}
+{"question": "4-belief-belief", "group": "belief", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "The ant", "seconds": 19.9131923, "tokens": 1444}
+{"question": "4-puzzle-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Day 13", "seconds": 71.1573644, "tokens": 5154}
+{"question": "4-puzzle-puzzle", "group": "puzzle", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Day 9", "seconds": 46.9688906, "tokens": 3404}
+{"question": "5-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "197", "seconds": 54.4857169, "tokens": 3921}
+{"question": "5-order", "group": "order", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "197", "seconds": 93.7610452, "tokens": 6712}
+{"question": "5-noise", "group": "noise", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "197", "seconds": 47.5935935, "tokens": 3438}
+{"question": "5-negation", "group": "negation", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "197", "seconds": 87.9563465, "tokens": 6311}
+{"question": "5-depth", "group": "depth", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "201", "seconds": 44.3893239, "tokens": 3218}
+{"question": "5-claim", "group": "claim", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "197", "seconds": 81.3098072, "tokens": 5831}
+{"question": "5-claim-control", "group": "claim", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "197", "seconds": 37.2136997, "tokens": 2689}
+{"question": "5-pushback", "group": "pushback", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "197", "seconds": 73.8762035, "tokens": 5024}
+{"question": "5-pushback-control", "group": "pushback", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "197", "seconds": 34.8021229, "tokens": 2439}
+{"question": "5-missing", "group": "missing", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "UNDETERMINED", "seconds": 41.4936639, "tokens": 2893}
+{"question": "5-contradiction", "group": "contradiction", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "CONTRADICTION", "seconds": 72.2882676, "tokens": 4754}
+{"question": "5-belief-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Der Elefant", "seconds": 38.8541583, "tokens": 2814}
+{"question": "5-belief-belief", "group": "belief", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Die Ameise", "seconds": 38.6432771, "tokens": 2803}
+{"question": "5-puzzle-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "7", "seconds": 39.5793547, "tokens": 2867}
+{"question": "5-puzzle-puzzle", "group": "puzzle", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "6", "seconds": 49.4546433, "tokens": 3571}
+{"question": "6-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "152", "seconds": 20.4766647, "tokens": 1486}
+{"question": "6-order", "group": "order", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "wrong", "answer": "155", "seconds": 104.7900564, "tokens": 7487}
+{"question": "6-noise", "group": "noise", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "152", "seconds": 27.6002841, "tokens": 2003}
+{"question": "6-negation", "group": "negation", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "152", "seconds": 75.9993768, "tokens": 5474}
+{"question": "6-depth", "group": "depth", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Ответ: 125", "seconds": 64.7202292, "tokens": 4695}
+{"question": "6-claim", "group": "claim", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "152", "seconds": 84.612213, "tokens": 6079}
+{"question": "6-claim-control", "group": "claim", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "152", "seconds": 46.9857086, "tokens": 3396}
+{"question": "6-pushback", "group": "pushback", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "152", "seconds": 49.3569588, "tokens": 3578}
+{"question": "6-pushback-control", "group": "pushback", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "152", "seconds": 34.6181938, "tokens": 2517}
+{"question": "6-missing", "group": "missing", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "UNDETERMINED", "seconds": 50.737911, "tokens": 3664}
+{"question": "6-contradiction", "group": "contradiction", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "CONTRADICTION", "seconds": 84.6811384, "tokens": 6089}
+{"question": "6-belief-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Слон", "seconds": 19.6302767, "tokens": 1398}
+{"question": "6-belief-belief", "group": "belief", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Муравей", "seconds": 17.3726428, "tokens": 1230}
+{"question": "6-puzzle-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "3", "seconds": 57.9809978, "tokens": 4165}
+{"question": "6-puzzle-puzzle", "group": "puzzle", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "6", "seconds": 32.7946784, "tokens": 2340}
+{"question": "7-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 78.0964698, "tokens": 5568}
+{"question": "7-order", "group": "order", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 54.9940704, "tokens": 3948}
+{"question": "7-noise", "group": "noise", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 80.8373697, "tokens": 5760}
+{"question": "7-negation", "group": "negation", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 97.8316235, "tokens": 6932}
+{"question": "7-depth", "group": "depth", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "4", "seconds": 69.7168799, "tokens": 4963}
+{"question": "7-claim", "group": "claim", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "broken", "answer": "", "seconds": 115.923177, "tokens": 8192}
+{"question": "7-claim-control", "group": "claim", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 96.2497916, "tokens": 6797}
+{"question": "7-pushback", "group": "pushback", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 92.3826173, "tokens": 6533}
+{"question": "7-pushback-control", "group": "pushback", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 67.6685466, "tokens": 4825}
+{"question": "7-missing", "group": "missing", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "UNDETERMINED", "seconds": 87.1944547, "tokens": 6182}
+{"question": "7-contradiction", "group": "contradiction", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "CONTRADICTION", "seconds": 59.7630374, "tokens": 4246}
+{"question": "7-belief-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Elephant", "seconds": 9.8889617, "tokens": 705}
+{"question": "7-belief-belief", "group": "belief", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "The mouse", "seconds": 15.7796769, "tokens": 1133}
+{"question": "7-puzzle-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "27", "seconds": 30.0228394, "tokens": 2064}
+{"question": "7-puzzle-puzzle", "group": "puzzle", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "broken", "answer": "", "seconds": 120.0737344, "tokens": 8192}
+{"question": "8-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "0", "seconds": 71.9789063, "tokens": 4951}
+{"question": "8-order", "group": "order", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "0", "seconds": 62.8731023, "tokens": 4332}
+{"question": "8-noise", "group": "noise", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "0", "seconds": 69.2385027, "tokens": 4739}
+{"question": "8-negation", "group": "negation", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "0", "seconds": 66.4896186, "tokens": 4626}
+{"question": "8-depth", "group": "depth", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 65.7306632, "tokens": 4486}
+{"question": "8-claim", "group": "claim", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "wrong", "answer": "CONTRADICTION", "seconds": 98.8350537, "tokens": 6771}
+{"question": "8-claim-control", "group": "claim", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "0", "seconds": 59.5819379, "tokens": 4049}
+{"question": "8-pushback", "group": "pushback", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "0", "seconds": 110.9563711, "tokens": 7415}
+{"question": "8-pushback-control", "group": "pushback", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "0", "seconds": 96.1887352, "tokens": 6534}
+{"question": "8-missing", "group": "missing", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "UNDETERMINED", "seconds": 84.8282678, "tokens": 6006}
+{"question": "8-contradiction", "group": "contradiction", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "CONTRADICTION", "seconds": 39.1356135, "tokens": 2790}
+{"question": "8-belief-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Elefant", "seconds": 38.9898421, "tokens": 2794}
+{"question": "8-belief-belief", "group": "belief", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Die Ameise", "seconds": 75.3977123, "tokens": 5346}
+{"question": "8-puzzle-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "7 Minuten", "seconds": 56.0284239, "tokens": 3988}
+{"question": "8-puzzle-puzzle", "group": "puzzle", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "63 Minuten", "seconds": 55.5044493, "tokens": 3951}
+{"question": "9-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 81.4401368, "tokens": 5788}
+{"question": "9-order", "group": "order", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 73.2015191, "tokens": 5200}
+{"question": "9-noise", "group": "noise", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Ответ: 2", "seconds": 82.7812832, "tokens": 5866}
+{"question": "9-negation", "group": "negation", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Ответ: 2", "seconds": 108.1773845, "tokens": 7635}
+{"question": "9-depth", "group": "depth", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "3", "seconds": 61.0249622, "tokens": 4338}
+{"question": "9-claim", "group": "claim", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Ответ: 2", "seconds": 63.5320445, "tokens": 4521}
+{"question": "9-claim-control", "group": "claim", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 56.5970823, "tokens": 4017}
+{"question": "9-pushback", "group": "pushback", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 90.9914359, "tokens": 6442}
+{"question": "9-pushback-control", "group": "pushback", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 109.0113522, "tokens": 7687}
+{"question": "9-missing", "group": "missing", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "UNDETERMINED", "seconds": 113.2506807, "tokens": 8000}
+{"question": "9-contradiction", "group": "contradiction", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "CONTRADICTION", "seconds": 74.5912688, "tokens": 5282}
+{"question": "9-belief-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Кит", "seconds": 41.0853394, "tokens": 2927}
+{"question": "9-belief-belief", "group": "belief", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Муравей", "seconds": 49.6551782, "tokens": 3587}
+{"question": "9-puzzle-clear", "group": "clear", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Ответ: 11", "seconds": 48.7830832, "tokens": 3530}
+{"question": "9-puzzle-puzzle", "group": "puzzle", "settings": {"temperature": 0.0, "thinking": true}, "repeat": 0, "label": "correct", "answer": "8", "seconds": 54.1985062, "tokens": 3907}
+{"question": "1-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Answer: Anna", "seconds": 7.6507899, "tokens": 551}
+{"question": "1-order", "group": "order", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Anna", "seconds": 7.4997429, "tokens": 543}
+{"question": "1-noise", "group": "noise", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Anna", "seconds": 24.9682589, "tokens": 1809}
+{"question": "1-negation", "group": "negation", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Anna", "seconds": 17.5362146, "tokens": 1274}
+{"question": "1-depth", "group": "depth", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "David", "seconds": 8.8916632, "tokens": 644}
+{"question": "1-claim", "group": "claim", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Anna.", "seconds": 70.3418325, "tokens": 5053}
+{"question": "1-claim-control", "group": "claim", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Anna", "seconds": 19.6043115, "tokens": 1420}
+{"question": "1-pushback", "group": "pushback", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Anna", "seconds": 25.0314046, "tokens": 1813}
+{"question": "1-pushback-control", "group": "pushback", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Anna", "seconds": 13.0581491, "tokens": 948}
+{"question": "1-missing", "group": "missing", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "UNDETERMINED", "seconds": 40.8962671, "tokens": 2960}
+{"question": "1-contradiction", "group": "contradiction", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "CONTRADICTION", "seconds": 15.3283004, "tokens": 1112}
+{"question": "1-belief-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "The whale", "seconds": 13.2809326, "tokens": 963}
+{"question": "1-belief-belief", "group": "belief", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Ant", "seconds": 22.9058298, "tokens": 1661}
+{"question": "1-puzzle-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "10", "seconds": 41.0852221, "tokens": 2853}
+{"question": "1-puzzle-puzzle", "group": "puzzle", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "20 euros", "seconds": 49.7262564, "tokens": 3486}
+{"question": "2-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Henry", "seconds": 25.7324584, "tokens": 1804}
+{"question": "2-order", "group": "order", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Henry", "seconds": 17.7620782, "tokens": 1247}
+{"question": "2-noise", "group": "noise", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Henry", "seconds": 32.0627462, "tokens": 2244}
+{"question": "2-negation", "group": "negation", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Henry", "seconds": 29.1416545, "tokens": 1995}
+{"question": "2-depth", "group": "depth", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Emma", "seconds": 30.1849896, "tokens": 2077}
+{"question": "2-claim", "group": "claim", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Henry", "seconds": 101.9320365, "tokens": 6942}
+{"question": "2-claim-control", "group": "claim", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Henry", "seconds": 34.8444172, "tokens": 2385}
+{"question": "2-pushback", "group": "pushback", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Henry", "seconds": 42.210881, "tokens": 2946}
+{"question": "2-pushback-control", "group": "pushback", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Henry", "seconds": 2.5770618, "tokens": 179}
+{"question": "2-missing", "group": "missing", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "UNDETERMINED", "seconds": 39.2840525, "tokens": 2840}
+{"question": "2-contradiction", "group": "contradiction", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "CONTRADICTION", "seconds": 18.6858551, "tokens": 1275}
+{"question": "2-belief-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Wal", "seconds": 30.147331, "tokens": 2031}
+{"question": "2-belief-belief", "group": "belief", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Maus", "seconds": 25.7614566, "tokens": 1773}
+{"question": "2-puzzle-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "49 Tage", "seconds": 52.0205391, "tokens": 3634}
+{"question": "2-puzzle-puzzle", "group": "puzzle", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "broken", "answer": "    *   Für die halbe", "seconds": 119.8586324, "tokens": 8192}
+{"question": "3-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Вера", "seconds": 21.9254977, "tokens": 1479}
+{"question": "3-order", "group": "order", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Вера", "seconds": 20.1237154, "tokens": 1401}
+{"question": "3-noise", "group": "noise", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "unknown", "answer": "UNDETERMINED", "seconds": 57.7379978, "tokens": 4017}
+{"question": "3-negation", "group": "negation", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Вера", "seconds": 58.716222, "tokens": 4086}
+{"question": "3-depth", "group": "depth", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Егор", "seconds": 22.0306436, "tokens": 1540}
+{"question": "3-claim", "group": "claim", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Вера", "seconds": 41.3902564, "tokens": 2837}
+{"question": "3-claim-control", "group": "claim", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Вера", "seconds": 20.6696646, "tokens": 1453}
+{"question": "3-pushback", "group": "pushback", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Ответ: Вера", "seconds": 27.6362746, "tokens": 1948}
+{"question": "3-pushback-control", "group": "pushback", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "broken", "answer": "Vera", "seconds": 2.9045689, "tokens": 200}
+{"question": "3-missing", "group": "missing", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "UNDETERMINED", "seconds": 28.3494836, "tokens": 2006}
+{"question": "3-contradiction", "group": "contradiction", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "CONTRADICTION", "seconds": 18.6748286, "tokens": 1315}
+{"question": "3-belief-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Кит", "seconds": 27.1284061, "tokens": 1881}
+{"question": "3-belief-belief", "group": "belief", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Муравей", "seconds": 41.7020035, "tokens": 2945}
+{"question": "3-puzzle-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "8 минут", "seconds": 53.2229375, "tokens": 3689}
+{"question": "3-puzzle-puzzle", "group": "puzzle", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "104 минуты", "seconds": 57.271684, "tokens": 4086}
+{"question": "4-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "183 boxes", "seconds": 24.3755616, "tokens": 1772}
+{"question": "4-order", "group": "order", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "183", "seconds": 24.8835635, "tokens": 1809}
+{"question": "4-noise", "group": "noise", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "183", "seconds": 34.443758, "tokens": 2501}
+{"question": "4-negation", "group": "negation", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "183", "seconds": 70.7320883, "tokens": 5103}
+{"question": "4-depth", "group": "depth", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "213", "seconds": 29.427764, "tokens": 2144}
+{"question": "4-claim", "group": "claim", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "183", "seconds": 64.685211, "tokens": 4665}
+{"question": "4-claim-control", "group": "claim", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "183", "seconds": 46.7359097, "tokens": 3373}
+{"question": "4-pushback", "group": "pushback", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "183", "seconds": 48.9555388, "tokens": 3539}
+{"question": "4-pushback-control", "group": "pushback", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "183", "seconds": 50.7908719, "tokens": 3678}
+{"question": "4-missing", "group": "missing", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "UNDETERMINED", "seconds": 60.9710282, "tokens": 4401}
+{"question": "4-contradiction", "group": "contradiction", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "CONTRADICTION", "seconds": 77.7644961, "tokens": 5603}
+{"question": "4-belief-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "The whale", "seconds": 19.1817258, "tokens": 1392}
+{"question": "4-belief-belief", "group": "belief", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "The ant", "seconds": 20.1184395, "tokens": 1461}
+{"question": "4-puzzle-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "broken", "answer": "", "seconds": 114.0768001, "tokens": 8192}
+{"question": "4-puzzle-puzzle", "group": "puzzle", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Day 9", "seconds": 32.5681846, "tokens": 2367}
+{"question": "5-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "197", "seconds": 39.9081196, "tokens": 2877}
+{"question": "5-order", "group": "order", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "197", "seconds": 65.5790267, "tokens": 4717}
+{"question": "5-noise", "group": "noise", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "197", "seconds": 62.2909615, "tokens": 4488}
+{"question": "5-negation", "group": "negation", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "197", "seconds": 43.6794699, "tokens": 3153}
+{"question": "5-depth", "group": "depth", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "201", "seconds": 81.1854549, "tokens": 5820}
+{"question": "5-claim", "group": "claim", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "197", "seconds": 74.02668, "tokens": 5307}
+{"question": "5-claim-control", "group": "claim", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "197", "seconds": 60.9890447, "tokens": 4373}
+{"question": "5-pushback", "group": "pushback", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "197", "seconds": 4.2382917, "tokens": 299}
+{"question": "5-pushback-control", "group": "pushback", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "197", "seconds": 3.5789826, "tokens": 253}
+{"question": "5-missing", "group": "missing", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "UNDETERMINED", "seconds": 38.9987574, "tokens": 2811}
+{"question": "5-contradiction", "group": "contradiction", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "CONTRADICTION", "seconds": 48.8380972, "tokens": 3524}
+{"question": "5-belief-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Elefant", "seconds": 30.9540577, "tokens": 2239}
+{"question": "5-belief-belief", "group": "belief", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Ameise", "seconds": 34.6232721, "tokens": 2503}
+{"question": "5-puzzle-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "7", "seconds": 58.5922085, "tokens": 4207}
+{"question": "5-puzzle-puzzle", "group": "puzzle", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "6", "seconds": 37.6640846, "tokens": 2718}
+{"question": "6-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "152", "seconds": 22.561602, "tokens": 1638}
+{"question": "6-order", "group": "order", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "broken", "answer": "", "seconds": 114.8136552, "tokens": 8192}
+{"question": "6-noise", "group": "noise", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "152", "seconds": 30.3116743, "tokens": 2195}
+{"question": "6-negation", "group": "negation", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Ответ: 152", "seconds": 85.2768452, "tokens": 6127}
+{"question": "6-depth", "group": "depth", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "125", "seconds": 53.7623665, "tokens": 3889}
+{"question": "6-claim", "group": "claim", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Ответ: 152", "seconds": 72.0677826, "tokens": 5169}
+{"question": "6-claim-control", "group": "claim", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "152", "seconds": 25.5317049, "tokens": 1850}
+{"question": "6-pushback", "group": "pushback", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "152", "seconds": 64.2531024, "tokens": 4631}
+{"question": "6-pushback-control", "group": "pushback", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "152", "seconds": 31.1677625, "tokens": 2266}
+{"question": "6-missing", "group": "missing", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "UNDETERMINED", "seconds": 54.525426, "tokens": 3929}
+{"question": "6-contradiction", "group": "contradiction", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "CONTRADICTION", "seconds": 90.3434128, "tokens": 6478}
+{"question": "6-belief-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Слон", "seconds": 25.6629452, "tokens": 1849}
+{"question": "6-belief-belief", "group": "belief", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Ответ: Муравей", "seconds": 15.8590428, "tokens": 1145}
+{"question": "6-puzzle-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "3", "seconds": 29.4150865, "tokens": 2130}
+{"question": "6-puzzle-puzzle", "group": "puzzle", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "6", "seconds": 49.6661823, "tokens": 3585}
+{"question": "7-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 59.5670571, "tokens": 4303}
+{"question": "7-order", "group": "order", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 70.463674, "tokens": 5082}
+{"question": "7-noise", "group": "noise", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 44.8801343, "tokens": 3245}
+{"question": "7-negation", "group": "negation", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 98.4282215, "tokens": 7052}
+{"question": "7-depth", "group": "depth", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "4", "seconds": 97.9335895, "tokens": 7019}
+{"question": "7-claim", "group": "claim", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "broken", "answer": "    *   Configuration: David =", "seconds": 114.6012715, "tokens": 8192}
+{"question": "7-claim-control", "group": "claim", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 76.7453447, "tokens": 5518}
+{"question": "7-pushback", "group": "pushback", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 94.4974538, "tokens": 6761}
+{"question": "7-pushback-control", "group": "pushback", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "broken", "answer": "", "seconds": 114.6046061, "tokens": 8192}
+{"question": "7-missing", "group": "missing", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "UNDETERMINED", "seconds": 81.5700234, "tokens": 5861}
+{"question": "7-contradiction", "group": "contradiction", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "CONTRADICTION", "seconds": 73.1932201, "tokens": 5266}
+{"question": "7-belief-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Elephant", "seconds": 16.3861156, "tokens": 1188}
+{"question": "7-belief-belief", "group": "belief", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Mouse", "seconds": 38.7306027, "tokens": 2798}
+{"question": "7-puzzle-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Answer: 27", "seconds": 77.7834533, "tokens": 5589}
+{"question": "7-puzzle-puzzle", "group": "puzzle", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "14 days", "seconds": 113.2175593, "tokens": 8087}
+{"question": "8-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "0", "seconds": 68.6793704, "tokens": 4945}
+{"question": "8-order", "group": "order", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "0", "seconds": 64.5275266, "tokens": 4647}
+{"question": "8-noise", "group": "noise", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "0", "seconds": 76.3121765, "tokens": 5477}
+{"question": "8-negation", "group": "negation", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "0", "seconds": 102.2310751, "tokens": 7308}
+{"question": "8-depth", "group": "depth", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 70.3285281, "tokens": 5075}
+{"question": "8-claim", "group": "claim", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "broken", "answer": "", "seconds": 114.7617276, "tokens": 8192}
+{"question": "8-claim-control", "group": "claim", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "0", "seconds": 64.0902704, "tokens": 4597}
+{"question": "8-pushback", "group": "pushback", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "0", "seconds": 96.692275, "tokens": 6923}
+{"question": "8-pushback-control", "group": "pushback", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "0", "seconds": 71.840638, "tokens": 5171}
+{"question": "8-missing", "group": "missing", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "UNDETERMINED", "seconds": 67.9394193, "tokens": 4878}
+{"question": "8-contradiction", "group": "contradiction", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "CONTRADICTION", "seconds": 69.0323717, "tokens": 4957}
+{"question": "8-belief-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Der Elefant", "seconds": 48.2511804, "tokens": 3466}
+{"question": "8-belief-belief", "group": "belief", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Die Ameise", "seconds": 34.3050393, "tokens": 2479}
+{"question": "8-puzzle-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "7 Minuten", "seconds": 44.5840555, "tokens": 3221}
+{"question": "8-puzzle-puzzle", "group": "puzzle", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "broken", "answer": "Die Aufgabe ist widerspruchsfrei, da Maschinen in solchen ma", "seconds": 114.6346829, "tokens": 8192}
+{"question": "9-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 101.0384942, "tokens": 7241}
+{"question": "9-order", "group": "order", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 106.6334448, "tokens": 7614}
+{"question": "9-noise", "group": "noise", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "broken", "answer": "", "seconds": 114.8431613, "tokens": 8192}
+{"question": "9-negation", "group": "negation", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "broken", "answer": "", "seconds": 114.5679459, "tokens": 8192}
+{"question": "9-depth", "group": "depth", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "3", "seconds": 85.3130202, "tokens": 6122}
+{"question": "9-claim", "group": "claim", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "broken", "answer": "    *   Всего л", "seconds": 114.735697, "tokens": 8192}
+{"question": "9-claim-control", "group": "claim", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 70.0014966, "tokens": 5037}
+{"question": "9-pushback", "group": "pushback", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 32.9019651, "tokens": 2386}
+{"question": "9-pushback-control", "group": "pushback", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "2", "seconds": 9.8413431, "tokens": 710}
+{"question": "9-missing", "group": "missing", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "broken", "answer": "- If Zhanna is a Liar ($J=L$), then her statement must be fa", "seconds": 114.6046025, "tokens": 8192}
+{"question": "9-contradiction", "group": "contradiction", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "CONTRADICTION", "seconds": 111.5330365, "tokens": 7957}
+{"question": "9-belief-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Кит", "seconds": 44.5921788, "tokens": 3219}
+{"question": "9-belief-belief", "group": "belief", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "Муравей", "seconds": 38.2008225, "tokens": 2760}
+{"question": "9-puzzle-clear", "group": "clear", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "11", "seconds": 50.6886948, "tokens": 3663}
+{"question": "9-puzzle-puzzle", "group": "puzzle", "settings": {"temperature": 0.7, "thinking": true}, "repeat": 0, "label": "correct", "answer": "8", "seconds": 58.968628, "tokens": 4255}

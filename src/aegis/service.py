@@ -180,6 +180,7 @@ class Service:
         seed: int = 1,
         temperatures: Sequence[float] = (0, 0.7),
         thinking: Sequence[bool] = (False, True),
+        suite: str = "trust",
     ) -> TestRun:
         """Ask questions with known answers under several settings. A stopped run continues next time."""
         spec = self.config.spec(model_id)
@@ -199,6 +200,7 @@ class Service:
             seed=seed,
             max_tokens=self.config.limits.reserve_output_tokens,
             on_answer=on_answer,
+            suite=suite,
         )
 
     def save_state(self) -> None:
