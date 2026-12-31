@@ -45,6 +45,9 @@ heading:
   font-family: Noto Serif
   # Room for a caption, a table header and one row (see extensions/table-start.rb)
   min-height-after: 115
+# The contents of the whole book fit one page
+toc:
+  line-height: 1.2
 # Every page names the author and the book (author in antora.yml); the page number stays on the outer edge
 footer:
   recto:
