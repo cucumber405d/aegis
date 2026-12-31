@@ -82,6 +82,7 @@ class ScanReport(Frozen):
     findings: tuple[Finding, ...] = ()
 
 
+# tag::fit[]
 def fit(size_gb: float, hw: Hardware, ollama_vram_gb: float) -> Fit:
     """Estimate from free memory. Memory held by Ollama itself can be reused."""
     if hw.vram_gb is None or hw.vram_used_gb is None:
@@ -93,6 +94,9 @@ def fit(size_gb: float, hw: Hardware, ollama_vram_gb: float) -> Fit:
     if hw.ram_free_gb is not None and need > free + hw.ram_free_gb:
         return Fit.NO
     return Fit.PARTIAL
+
+
+# end::fit[]
 
 
 def verdict(tps: float) -> str:
@@ -125,6 +129,7 @@ async def benchmark(
     results = []
     for name in names:
         on_step(f"Measuring {name}")
+        # tag::measure[]
         for other in names:
             await client.unload(other)  # every model gets the whole GPU
         await _wait_unloaded(client, names)
@@ -132,6 +137,7 @@ async def benchmark(
             cold = await client.generate(name, _prompt(), 128)
             # The first run can be several times slower, so only the second one is the speed.
             warm = await client.generate(name, _prompt(), 128)
+        # end::measure[]
         except AegisError as exc:
             results.append(ModelBench(id=name, error=str(exc)))
             continue

@@ -317,6 +317,7 @@ class AegisApp(App[None]):
 
     # --- requests ---
 
+    # tag::run-request[]
     @work(exclusive=True, group="run")
     async def run_request(self, prompt: str, paths: list[Path]) -> None:
         ok = False
@@ -341,6 +342,8 @@ class AegisApp(App[None]):
         finally:
             self.progress_model.finish(ok)
             self._redraw_progress()
+
+    # end::run-request[]
 
     def _on_stage(self, stage: Stage, detail: str) -> None:
         self.progress_model.advance(stage, detail)

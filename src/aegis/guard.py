@@ -22,10 +22,14 @@ _INJECTION = [
 ]
 
 
+# tag::estimate[]
 def estimate_tokens(text: str) -> int:
     """Rough upper-side estimate: ASCII ~3.5 chars per token, other scripts ~2."""
     ascii_chars = sum(1 for c in text if c.isascii())
     return int(ascii_chars / 3.5 + (len(text) - ascii_chars) / 2) + 1
+
+
+# end::estimate[]
 
 
 def render_prompt(req: RouteRequest) -> str:
@@ -36,6 +40,7 @@ def render_prompt(req: RouteRequest) -> str:
     return "\n\n".join([*parts, req.prompt])
 
 
+# tag::check-input[]
 def check_input(req: RouteRequest, limits: Limits) -> tuple[str, ...]:
     """Raise on unusable input, return warnings for suspicious input."""
     if not req.prompt.strip():
@@ -52,3 +57,6 @@ def check_input(req: RouteRequest, limits: Limits) -> tuple[str, ...]:
         for name, text in sources
         if any(p.search(text) for p in _INJECTION)
     )
+
+
+# end::check-input[]

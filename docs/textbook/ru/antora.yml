@@ -32,12 +32,6 @@ ext:
     - scan:
         dir: ./../../..
         files:
-          - src/aegis/types.py
-          - src/aegis/config.py
-          - src/aegis/router.py
-          - src/aegis/pipeline.py
-          - src/aegis/trust/logic.py
-          - src/aegis/trust/ladder.py
-          - tests/test_logic.py
-          - tests/test_router.py
+          - src/aegis/**/*.py
+          - tests/*.py
         into: modules/ROOT/examples/repo

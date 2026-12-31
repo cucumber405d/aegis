@@ -9,7 +9,7 @@
 [[types-base]]
 == 2.4.1 Общая основа
 
-Почти все типы {aegis} наследуют один короткий класс:
+Почти все типы Aegis наследуют один короткий класс:
 
 [source,python]
 ----
@@ -64,7 +64,7 @@ include::example$repo/src/aegis/types.py[tag=decision]
 
 [source,python]
 ----
-include::example$repo/src/aegis/config.py[tag=consistent]
+include::example$repo/src/aegis/config.py[tag=consistent,indent=0]
 ----
 
 Список моделей одновременно служит списком разрешённых. Скачать или вызвать модель, которой в нём нет, нельзя, даже если её имя
