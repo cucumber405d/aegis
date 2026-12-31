@@ -45,7 +45,9 @@ class FarDialog(ModalScreen[T | None], Generic[T]):  # noqa: UP046, Python 3.11 
                     yield Button(label, id=button_id, compact=True)
 
     def on_mount(self) -> None:
-        self.query_one(f"#{self.BUTTONS[0][0]}").focus()
+        # If the app closes at this very moment, there is no button yet.
+        for first in self.query(f"#{self.BUTTONS[0][0]}"):
+            first.focus()
 
     def on_button_pressed(self, event: Button.Pressed) -> None:
         event.stop()

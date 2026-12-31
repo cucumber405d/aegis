@@ -6,6 +6,7 @@ import asyncio
 import time
 
 import pytest
+from rich.text import Text
 from textual.widgets import Button, Checkbox, RichLog, Static, TextArea
 
 from aegis.hardware import Hardware
@@ -344,6 +345,12 @@ async def test_the_temperature_is_shown_while_a_model_is_tested(make_app, monkey
         await until(pilot, lambda: isinstance(app.screen, ReportDialog), "the report")
         assert "hottest 71 °C" in app.screen.content.plain
     assert any("71 °C, 180 W" in step[1] for step in seen if step)
+
+
+async def test_closing_the_app_while_a_dialog_opens(make_app):
+    app = make_app()
+    async with app.run_test(size=SIZE):
+        app.push_screen(ReportDialog("Model test", Text("page")))  # leaves at once, before the buttons exist
 
 
 async def test_escape_stops_a_model_test_and_keeps_the_answers(make_app):
