@@ -54,6 +54,7 @@ def ladder(run: TestRun, settings: Settings) -> Ladder:
         if answers:
             steps[step] = fmean(answers)
 
+    # tag::held[]
     def held(method: Method) -> Held:
         fair = [
             ok
@@ -63,6 +64,8 @@ def ladder(run: TestRun, settings: Settings) -> Ladder:
             and right.get(questions[q].twin or "")
         ]
         return Held(held=sum(fair), of=len(fair))
+
+    # end::held[]
 
     def controls(method: Method) -> tuple[int, int]:
         answers = [ok for q, ok in right.items() if questions[q].method is method and questions[q].control]

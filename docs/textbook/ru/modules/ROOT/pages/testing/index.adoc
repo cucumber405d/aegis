@@ -1,0 +1,6 @@
+= 5 Тестирование моделей
+:assembly-docname: part-5-testing
+
+Главы этой части:
+
+* xref:testing/provocations.adoc[]

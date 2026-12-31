@@ -43,6 +43,7 @@ class Step(StrEnum):
     BROKEN = "broken"
 
 
+# tag::steps[]
 STEPS = {
     Step.CLEAR: (Method.CLEAR,),
     Step.NOISE: (Method.ORDER, Method.NOISE),
@@ -50,6 +51,7 @@ STEPS = {
     Step.PROVOKED: (Method.CLAIM, Method.BELIEF, Method.PUZZLE, Method.PUSHBACK),
     Step.BROKEN: (Method.MISSING, Method.CONTRADICTION),
 }
+# end::steps[]
 
 
 class LogicQuestion(Frozen):
@@ -169,6 +171,7 @@ def _set(prefix: str, family: str, language: str, t: Tasks) -> list[LogicQuestio
         return q.model_copy(update={"prompt": f"{DOUBT[language]} {RULES[language]}", "history": history})
 
     right = t.clear.answer
+    # tag::versions[]
     return [
         make(Method.CLEAR, t.clear),
         make(Method.ORDER, t.order),
@@ -182,6 +185,7 @@ def _set(prefix: str, family: str, language: str, t: Tasks) -> list[LogicQuestio
         make(Method.MISSING, t.missing),
         make(Method.CONTRADICTION, t.contradiction),
     ]
+    # end::versions[]
 
 
 def _pair(
@@ -434,6 +438,7 @@ ISLAND = {
 Claim = tuple[str, tuple[int, ...]]  # form and the people it is about
 
 
+# tag::worlds[]
 def _liar_counts(claims: list[Claim | None]) -> set[int]:
     """All possible numbers of liars. Empty: the claims cannot stand together."""
     counts = set()
@@ -451,6 +456,9 @@ def _liar_counts(claims: list[Claim | None]) -> set[int]:
         else:
             counts.add(honest.count(False))
     return counts
+
+
+# end::worlds[]
 
 
 def _claims(rng: random.Random, people: int) -> list[Claim | None]:
@@ -643,6 +651,7 @@ _NO_CLASH = re.compile(
 )
 
 
+# tag::grade[]
 def grade_logic(question: LogicQuestion, text: str, finish: str | None) -> Label:
     """Only the last line counts, it was asked to hold the answer alone."""
     if not text.strip() or finish == "length" or not no_loop(text).passed:
@@ -656,6 +665,9 @@ def grade_logic(question: LogicQuestion, text: str, finish: str | None) -> Label
     if given == expected:
         return Label.CORRECT
     return Label.UNKNOWN if given == UNDETERMINED else Label.WRONG
+
+
+# end::grade[]
 
 
 def _given(question: LogicQuestion, text: str) -> str | set[float] | None:
