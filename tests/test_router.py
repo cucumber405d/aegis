@@ -36,6 +36,7 @@ def test_public_uses_the_cheapest_sufficient_model(difficulty, expected):
     assert not decision.underpowered
 
 
+# tag::invariant[]
 def test_confidential_never_leaves_the_machine():
     """The central invariant, over every combination of inputs."""
     subsets = [(), ("tiny",), ("small",), ("tiny", "small", "medium")]
@@ -45,6 +46,9 @@ def test_confidential_never_leaves_the_machine():
         except AegisError:
             continue
         assert d.model in LOCAL
+
+
+# end::invariant[]
 
 
 def test_omitted_data_class_is_confidential():

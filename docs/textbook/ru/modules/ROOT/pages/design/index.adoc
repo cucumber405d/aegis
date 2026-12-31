@@ -1,0 +1,9 @@
+= 2 Проектирование
+:assembly-docname: part-2-design
+
+Главы этой части:
+
+* xref:design/architecture.adoc[]
+* xref:design/approaches.adoc[]
+* xref:design/privacy.adoc[]
+* xref:design/types.adoc[]

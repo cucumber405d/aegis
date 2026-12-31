@@ -8,7 +8,7 @@ on:
     paths: &paths
       - "docs/textbook/**"
       - "src/aegis/**"
-      - "tests/test_logic.py"
+      - "tests/**"
       - ".github/workflows/textbook.yml"
   pull_request:
     paths: *paths

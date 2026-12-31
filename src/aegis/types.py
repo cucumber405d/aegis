@@ -41,8 +41,12 @@ class ModelStatus(StrEnum):
     ACTIVE = "active"
 
 
+# tag::frozen[]
 class Frozen(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
+
+
+# end::frozen[]
 
 
 class Attachment(Frozen):
@@ -50,6 +54,7 @@ class Attachment(Frozen):
     text: str
 
 
+# tag::request[]
 class RouteRequest(Frozen):
     prompt: str
     attachments: tuple[Attachment, ...] = ()
@@ -59,12 +64,19 @@ class RouteRequest(Frozen):
     expect_json: bool = False
 
 
+# end::request[]
+
+
+# tag::assessment[]
 class Assessment(Frozen):
     """What the assessor model says about a request."""
 
     task: TaskType = Field(description="Kind of work the request asks for")
     difficulty: int = Field(ge=1, le=4, description="1 trivial, 2 simple, 3 moderate, 4 hard")
     reason: str = Field(max_length=400, description="One short sentence explaining the difficulty")
+
+
+# end::assessment[]
 
 
 class ModelSpec(Frozen):
@@ -93,6 +105,7 @@ class Rejection(Frozen):
     reason: str
 
 
+# tag::decision[]
 class RouteDecision(Frozen):
     model: str
     rule: str
@@ -101,6 +114,9 @@ class RouteDecision(Frozen):
     est_cost_usd: float = 0
     rejected: tuple[Rejection, ...] = ()
     pull_suggestion: str | None = None
+
+
+# end::decision[]
 
 
 class Severity(StrEnum):

@@ -1,0 +1,8 @@
+= 1 Задача
+:assembly-docname: part-1-task
+
+Главы этой части:
+
+* xref:task/routing.adoc[]
+* xref:task/requirements.adoc[]
+* xref:task/configurations.adoc[]

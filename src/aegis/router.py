@@ -64,8 +64,11 @@ def select_model(
     def cost(m: ModelSpec) -> float:
         return m.cost(tokens_in, reserve)
 
+    # tag::choice[]
     def rank(m: ModelSpec) -> tuple:
         return (m.id in slow, cost(m), assessment.task not in m.strengths, m.tier, m.size_gb)
+
+    # end::choice[]
 
     if not allowed:
         hint = "Check that Ollama is running."
@@ -76,8 +79,10 @@ def select_model(
         details = "; ".join(f"{r.model}: {r.reason}" for r in rejected)
         raise AegisError(f"No model can take this {req.data_class} request ({details}).", hint)
 
+    # tag::choice[]
     sufficient = [m for m in allowed if m.tier >= need]
     best = min(sufficient, key=rank) if sufficient else max(allowed, key=lambda m: (m.tier, -cost(m)))
+    # end::choice[]
     better_pulls = [m for m in pullable if m.tier >= need or m.tier > best.tier]
     return RouteDecision(
         model=best.id,
@@ -97,6 +102,7 @@ def select_model(
     )
 
 
+# tag::hard-rule[]
 def _hard_rule(m: ModelSpec, req: RouteRequest, tokens_in: int, reserve: int) -> str | None:
     if req.data_class is DataClass.CONFIDENTIAL and not m.is_local:
         return "confidential data stays local"
@@ -105,3 +111,6 @@ def _hard_rule(m: ModelSpec, req: RouteRequest, tokens_in: int, reserve: int) ->
     if req.max_cost_usd is not None and m.cost(tokens_in, reserve) > req.max_cost_usd:
         return "over the cost limit"
     return None
+
+
+# end::hard-rule[]
