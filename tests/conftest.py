@@ -128,7 +128,14 @@ class FakeOllama:
 @pytest.fixture
 def make_service(tmp_path: Path):
     def make(
-        installed=("tiny", "small"), *, cloud=False, assessor=None, caller=None, ollama=None, hw=None
+        installed=("tiny", "small"),
+        *,
+        cloud=False,
+        assessor=None,
+        caller=None,
+        ollama=None,
+        hw=None,
+        heat=lambda: None,
     ) -> Service:
         return Service(
             config=CONFIG,
@@ -138,6 +145,7 @@ def make_service(tmp_path: Path):
             store=StateStore(tmp_path / "state.json"),
             cloud_ready=cloud,
             hardware=lambda: hw or Hardware(free_disk_gb=500, vram_gb=24),
+            heat=heat,
         )
 
     return make

@@ -8,6 +8,7 @@ from typing import NamedTuple
 
 from rich.text import Text
 
+from .heat import heat_text
 from .ollama import Loaded
 from .scan import Fit, Level, ModelBench, ScanReport, verdict
 
@@ -100,11 +101,22 @@ def _system(page: Page, report: ScanReport) -> None:
         "OS": hw.os or "unknown",
         "CPU": f"{hw.cpu or 'unknown'}, {hw.cores or '?'} threads",
         "GPU": f"{hw.gpu or 'unknown'}{driver}",
+        "Heat": _heat(report),
         "Ollama": (report.ollama_version or "version unknown") if report.ollama_up else "does not answer",
         "Disk": f"{_gb(hw.free_disk_gb)} free",
     }
     for label, value in rows.items():
-        page.row((f"{label:<8}", LABEL), (value, ""))
+        if value:
+            page.row((f"{label:<8}", LABEL), (value, ""))
+
+
+def _heat(report: ScanReport) -> str:
+    """Empty without a sensor: the row is then left out."""
+    if report.heat is None:
+        return ""
+    limit = report.heat.limit_watts
+    text = heat_text(report.heat.celsius, report.heat.watts)
+    return text if report.heat.watts is None or limit is None else f"{text} of {limit:.0f} W"
 
 
 def _memory(page: Page, report: ScanReport) -> None:
@@ -180,6 +192,8 @@ def _speed(page: Page, report: ScanReport) -> None:
             _speed_row(page, b, b.gen_tps, best)
     if report.bench.switch_s is not None:
         page.row(("Loading per request: ", LABEL), (f"{report.bench.switch_s:.1f} s", YELLOW))
+    if report.bench.peak_c is not None:
+        page.row(("Hottest while measuring: ", LABEL), (heat_text(report.bench.peak_c, None), YELLOW))
 
 
 def _speed_row(page: Page, b: ModelBench, tps: float, best: float) -> None:

@@ -31,6 +31,7 @@ class Limits(Frozen):
     max_input_chars: int = Field(default=400_000, gt=0)
     reserve_output_tokens: int = Field(default=8192, gt=0)
     call_timeout_s: float = Field(default=300, gt=0)
+    max_gpu_temp_c: float = Field(default=85, gt=0, le=95)  # `aegis test` stops there
 
 
 class Config(Frozen):

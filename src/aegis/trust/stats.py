@@ -39,6 +39,8 @@ class Record(Frozen):
     answer: str = ""
     seconds: float = 0
     tokens: int = 0
+    gpu_c: float | None = None  # hottest moment during the answer
+    gpu_w: float | None = None
 
 
 class Share(Frozen):

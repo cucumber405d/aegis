@@ -50,6 +50,13 @@ def head(page: Page, run: TestRun) -> None:
         "Ollama": h.ollama or "version unknown",
         "Test": f"{h.questions} questions with known answers, seed {h.seed}",
     }
+    temperatures = [r.gpu_c for r in run.records if r.gpu_c is not None]
+    if temperatures:
+        average = sum(temperatures) / len(temperatures)
+        rows["GPU"] = f"hottest {max(temperatures):.0f} °C, average {average:.0f} °C"
+        watts = [r.gpu_w for r in run.records if r.gpu_w is not None]
+        if watts:
+            rows["GPU"] += f", up to {max(watts):.0f} W"
     for label, value in rows.items():
         page.row((f"{label:<8}", LABEL), (value, ""))
 
