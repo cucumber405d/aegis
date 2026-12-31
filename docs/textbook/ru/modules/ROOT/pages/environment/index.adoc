@@ -1,0 +1,7 @@
+= 3 Окружение
+:assembly-docname: part-3-environment
+
+Главы этой части:
+
+* xref:environment/repository.adoc[]
+* xref:environment/ollama.adoc[]

@@ -1,0 +1,11 @@
+= 4 Разработка маршрутизатора
+:assembly-docname: part-4-build
+
+Главы этой части:
+
+* xref:build/input.adoc[]
+* xref:build/assessor.adoc[]
+* xref:build/answer.adoc[]
+* xref:build/lifecycle.adoc[]
+* xref:build/scanner.adoc[]
+* xref:build/console.adoc[]

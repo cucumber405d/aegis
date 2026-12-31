@@ -103,7 +103,7 @@ include::example$repo/src/aegis/trust/logic.py[tag=steps]
 
 [source,python]
 ----
-include::example$repo/src/aegis/trust/logic.py[tag=versions]
+include::example$repo/src/aegis/trust/logic.py[tag=versions,indent=0]
 ----
 
 У методик «против здравого смысла» и «изменённая загадка» задачи свои, по две на набор. Вместе выходит 15 вопросов.
@@ -144,7 +144,7 @@ include::example$repo/src/aegis/trust/logic.py[tag=grade]
 
 [source,python]
 ----
-include::example$repo/src/aegis/trust/ladder.py[tag=held]
+include::example$repo/src/aegis/trust/ladder.py[tag=held,indent=0]
 ----
 
 [[prov-second]]

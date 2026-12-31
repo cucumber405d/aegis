@@ -30,12 +30,16 @@ def check_answer(req: RouteRequest, assessment: Assessment, call: CallResult) ->
     return tuple(results)
 
 
+# tag::no-loop[]
 def no_loop(text: str) -> CheckResult:
     """Small models sometimes repeat one line forever."""
     lines = [s for s in (line.strip() for line in _CODE.sub("", text).splitlines()) if len(s) > 20]
     line, count = Counter(lines).most_common(1)[0] if lines else ("", 0)
     looping = count >= 5
     return CheckResult(name="no-loop", passed=not looping, detail=f"{count}x: {line[:60]}" if looping else "")
+
+
+# end::no-loop[]
 
 
 def _valid_json(text: str) -> CheckResult:

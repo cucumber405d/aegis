@@ -153,6 +153,7 @@ class Service:
             raise AegisError(f"{model_id} is already being pulled.")
         if model_id.removesuffix(":latest") in await self._ollama.installed():
             raise AegisError(f"{model_id} is already installed.")
+        # tag::pull[]
         problem, warning = pull_problems(spec, await asyncio.to_thread(self._hardware))
         if problem:
             raise AegisError(f"Cannot pull {model_id}: {problem}.", "Free some space first.")
@@ -164,6 +165,7 @@ class Service:
             await self._ollama.pull(model_id, on_progress)
         finally:
             self._pulling.discard(model_id)
+        # end::pull[]
         return warning
 
     async def qualify(self, model_id: str) -> tuple[bool, StrategyReport]:
