@@ -1,4 +1,5 @@
 import json
+import re
 
 import httpx
 import pytest
@@ -11,7 +12,7 @@ from aegis.config import Config, Limits, OllamaConfig, load_config
 from aegis.evals import eval_router, eval_routing, load_cases
 from aegis.guard import check_input
 from aegis.hardware import Hardware, pull_problems
-from aegis.llm import LlmAssessor, LlmCaller, excerpt, model_factory
+from aegis.llm import ASSESSOR_INSTRUCTIONS, LlmAssessor, LlmCaller, excerpt, model_factory
 from aegis.ollama import OllamaClient
 from aegis.pipeline import Stage
 from aegis.types import (
@@ -267,6 +268,12 @@ async def test_failed_or_truncated_pull_raises(body):
 
 
 # --- LLM layer (Pydantic AI, no network) --------------------------------------------------------
+
+
+def test_the_assessor_is_told_every_kind_of_task():
+    """The schema only limits the answer. Kinds that nobody explained were guessed: 17 of 42 right."""
+    explained = re.findall(r"^(\w+): ", ASSESSOR_INSTRUCTIONS, re.MULTILINE)
+    assert sorted(explained) == sorted(TaskType)
 
 
 # tag::assessor-test[]
