@@ -82,7 +82,16 @@ Difficulty:
 2 simple: a short explanation, summary, translation, or small function
 3 moderate: several steps, domain knowledge, or non-trivial code
 4 hard: architecture, proofs, subtle debugging, long multi-part analysis
-Judge the work needed, not the length. If you hesitate between two levels, choose the higher one."""
+Judge the work needed, not the length. If you hesitate between two levels, choose the higher one.
+
+Task, the kind of work:
+translate: from one language into another
+summarize: make a given text shorter
+extract: pull named values out of a given text
+rag: answer a question from a given text or documents
+code: write, fix or explain program code or queries
+reasoning: calculate, prove, compare designs, draw conclusions
+chat: everything else, such as greetings, facts and explanations"""
 # end::instructions[]
 
 _HEAD, _TAIL = 4000, 2000
