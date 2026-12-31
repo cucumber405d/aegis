@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import time
 from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 
@@ -17,9 +18,10 @@ from .ollama import OllamaClient, Progress
 from .pipeline import Pipeline
 from .scan import AVOID_TPS, Bench, ModelFit, OnStep, ScanReport, benchmark, findings, fit
 from .store import StateStore
+from .trust.compare import Comparison, Route
 from .trust.run import OnAnswer, TestRun, run_test
 from .trust.stats import Settings
-from .types import AegisError, Machine, ModelStatus
+from .types import AegisError, Machine, ModelStatus, RouteRequest
 
 
 class Service:
@@ -212,6 +214,37 @@ class Service:
             heat=self._heat,
             max_gpu_temp_c=self.config.limits.max_gpu_temp_c,
         )
+
+    async def compare(self, on_answer: OnAnswer, on_step: OnStep, *, seed: int = 1) -> Comparison:
+        """Ask every active local model the hard questions, then let the real pipeline route them."""
+        status = await self.statuses()
+        local = [m for m in self.config.models if m.is_local and status[m.id] is ModelStatus.ACTIVE]
+        if len(local) < 2:
+            raise AegisError("The comparison needs two active local models.", "Pull one: aegis pull <model>.")
+        runs = []
+        for spec in sorted(local, key=lambda m: m.tier):  # one after the other: nothing is reloaded
+            on_step(f"Asking {spec.id}")
+            runs.append(
+                await self.test(
+                    spec.id, on_answer, seed=seed, temperatures=(0,), thinking=(False,), suite="hard"
+                )
+            )
+        on_step(f"Routing with {self.config.assessor}")
+        routes = []
+        for question in runs[0].questions:
+            started = time.monotonic()
+            # Confidential by default, so only local models are considered.
+            assessment, failed, _, decision = await self.pipeline.route(RouteRequest(prompt=question.prompt))
+            routes.append(
+                Route(
+                    question=question.id,
+                    difficulty=assessment.difficulty,
+                    model=decision.model,
+                    failed=failed,
+                    seconds=time.monotonic() - started,
+                )
+            )
+        return Comparison(runs=tuple(runs), routes=tuple(routes))
 
     def save_state(self) -> None:
         self.store.save(self.state)

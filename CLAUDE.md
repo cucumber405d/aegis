@@ -17,6 +17,7 @@ uv run aegis scan --bench                       # железо и скорост
 uv run aegis test qwen3.5:9b --think off        # достоверность модели, нужна Ollama
 uv run aegis test qwen3.5:9b --suite logic      # логика и провокации, нужна Ollama
 uv run aegis eval                               # точность маршрутизации, нужны Ollama и модель-оценщик
+uv run aegis eval --hard                        # нужна ли большая локальная модель, нужна Ollama
 ```
 
 ## Правила кода

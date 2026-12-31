@@ -17,9 +17,10 @@ from .evals import eval_fixed, eval_router, eval_routing, load_cases
 from .heat import heat_text
 from .screen import WIDTH, screen
 from .service import Service, build_service
+from .trust.compare import hard_report
 from .trust.ladder import logic_report
 from .trust.report import report
-from .trust.run import SUITES, Progress
+from .trust.run import Progress
 from .types import AegisError, Attachment, DataClass, ModelStatus, RouteRequest
 
 
@@ -48,7 +49,7 @@ def parser() -> argparse.ArgumentParser:
     t = sub.add_parser("test", help="how far a model can be trusted, and with which settings")
     t.add_argument("model")
     t.add_argument(
-        "--suite", choices=tuple(SUITES), default="trust",
+        "--suite", choices=("trust", "logic"), default="trust",
         help="trust: does it keep to a document; logic: at which provocation does it break",
     )  # fmt: skip
     t.add_argument("--full", action="store_true", help="many more questions (hours)")
@@ -57,6 +58,9 @@ def parser() -> argparse.ArgumentParser:
     t.add_argument("--think", choices=("on", "off", "both"), default="both")
     e = sub.add_parser("eval", help="measure routing quality")
     e.add_argument("--answers", action="store_true", help="also compare answers with baselines (costs money)")
+    e.add_argument(
+        "--hard", action="store_true", help="where does the small local model fail, and is it noticed?"
+    )
     e.add_argument("--cases", type=Path, help="own case file")
     return p
 
@@ -153,17 +157,18 @@ async def _scan(service: Service, args: argparse.Namespace) -> int:
     return 0
 
 
-async def _test(service: Service, args: argparse.Namespace) -> int:
-    def progress(step: Progress) -> None:
-        line = f"{step.done}/{step.total}  {step.settings.name:<24} {step.label:<8} "
-        line += f"{heat_text(step.gpu_c, step.gpu_w):<13} {step.left}"
-        print(f"\r{line:<78}", end="", file=sys.stderr, flush=True)
+def _progress(step: Progress) -> None:
+    line = f"{step.done}/{step.total}  {step.settings.name:<24} {step.label:<8} "
+    line += f"{heat_text(step.gpu_c, step.gpu_w):<13} {step.left}"
+    print(f"\r{line:<78}", end="", file=sys.stderr, flush=True)
 
+
+async def _test(service: Service, args: argparse.Namespace) -> int:
     modes = {"on": (True,), "off": (False,), "both": (False, True)}[args.think]
     try:
         run = await service.test(
             args.model,
-            progress,
+            _progress,
             full=args.full,
             seed=args.seed,
             temperatures=args.temp,
@@ -184,7 +189,25 @@ def _console() -> Console:
     return Console(width=max(WIDTH, 80), legacy_windows=False)
 
 
+async def _hard(service: Service) -> int:
+    try:
+        comparison = await service.compare(_progress, lambda text: _note(f"\n{text}"))
+    except (asyncio.CancelledError, KeyboardInterrupt):
+        _note("\nStopped. The same command continues where it ended.")
+        raise
+    _note("")
+    _console().print(hard_report(comparison))
+    for run in comparison.runs:
+        _note(f"Every answer: {run.path}")
+    path = comparison.runs[0].path.with_name("hard-routes.jsonl")  # computed anew by every run
+    path.write_text("".join(r.model_dump_json() + "\n" for r in comparison.routes), encoding="utf-8")
+    _note(f"Every route:  {path}")
+    return 0
+
+
 async def _eval(service: Service, args: argparse.Namespace) -> int:
+    if args.hard:
+        return await _hard(service)
     cases = load_cases(args.cases)
     r = await eval_routing(service.assessor, cases)
     print(f"routing on {r.cases} cases ({r.failed} assessor failures)")

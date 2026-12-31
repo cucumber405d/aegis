@@ -14,13 +14,14 @@ from pydantic import ValidationError
 from ..heat import HeatWatch, ReadHeat
 from ..ollama import OllamaClient
 from ..types import AegisError, Frozen
-from . import logic, questions
+from . import hard, logic, questions
 from .grade import Label, grade
+from .hard import HardQuestion, generate_hard
 from .logic import LogicQuestion, generate_logic, grade_logic
 from .questions import Question, generate
 from .stats import Record, Settings
 
-AnyQuestion = Question | LogicQuestion
+AnyQuestion = Question | LogicQuestion | HardQuestion
 
 
 class Suite(NamedTuple):
@@ -37,6 +38,8 @@ class Suite(NamedTuple):
 SUITES = {
     "trust": Suite(questions.VERSION, generate, grade, quick=60, full=200, full_repeats=3),
     "logic": Suite(logic.VERSION, generate_logic, grade_logic, quick=9, full=36, full_repeats=1),
+    # Graded like logic: the last line holds the answer alone.
+    "hard": Suite(hard.VERSION, generate_hard, grade_logic, quick=10, full=30, full_repeats=1),
 }
 MAX_ANSWER = 8000  # characters kept in the result file
 MAX_FAILURES = 5  # in a row: then the server is the problem, not the model

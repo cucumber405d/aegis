@@ -10,6 +10,7 @@ from statistics import NormalDist, fmean
 
 from ..types import Frozen
 from .grade import Label
+from .hard import Family
 from .logic import Method
 from .questions import Group
 
@@ -34,7 +35,7 @@ class Record(Frozen):
     """One answer."""
 
     question: str
-    group: Group | Method
+    group: Group | Method | Family
     settings: Settings
     repeat: int
     label: Label
