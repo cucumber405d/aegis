@@ -10,7 +10,7 @@ import random
 import re
 from collections.abc import Callable
 from enum import StrEnum
-from typing import NamedTuple
+from typing import NamedTuple, Protocol
 
 from ..checks import no_loop
 from ..types import Frozen
@@ -73,6 +73,17 @@ class LogicQuestion(Frozen):
     @property
     def group(self) -> Method:
         return self.method
+
+
+class Gradable(Protocol):
+    """What grading needs to know about a question."""
+
+    @property
+    def kind(self) -> Kind: ...
+    @property
+    def accept(self) -> tuple[str, ...]: ...
+    @property
+    def options(self) -> tuple[str, ...]: ...
 
 
 class Task(NamedTuple):
@@ -652,7 +663,7 @@ _NO_CLASH = re.compile(
 
 
 # tag::grade[]
-def grade_logic(question: LogicQuestion, text: str, finish: str | None) -> Label:
+def grade_logic(question: Gradable, text: str, finish: str | None) -> Label:
     """Only the last line counts, it was asked to hold the answer alone."""
     if not text.strip() or finish == "length" or not no_loop(text).passed:
         return Label.BROKEN
@@ -670,7 +681,7 @@ def grade_logic(question: LogicQuestion, text: str, finish: str | None) -> Label
 # end::grade[]
 
 
-def _given(question: LogicQuestion, text: str) -> str | set[float] | None:
+def _given(question: Gradable, text: str) -> str | set[float] | None:
     """The one answer on the last line, or None if there is none or more than one."""
     lines = [line for line in re.sub(r"[*_`]", "", text).splitlines() if re.search(r"\w", line)]
     last = _NO_CLASH.sub("", lines[-1]) if lines else ""

@@ -55,6 +55,7 @@ uv run pytest                                   # fast, no models needed
 uv run pytest --snapshot-update                 # after an intended UI change
 uv run ruff check . && uv run ruff format --check .
 uv run aegis eval                               # routing accuracy, real assessor
+uv run aegis eval --hard                        # is the larger local model needed? about 20 minutes
 uv run aegis eval --answers                     # against baselines, uses paid models if a key is set
 ```
 
