@@ -94,6 +94,7 @@ class Pipeline:
     ) -> RunResult:
         assessment, failed, warnings, decision = await self.route(req, on_stage)
         on_stage(Stage.ANSWER, decision.model)
+        # tag::escalate[]
         attempts = [await self._attempt(req, assessment, decision, on_stage)]
         if escalate and not attempts[0].ok:
             first = attempts[0]
@@ -108,6 +109,7 @@ class Pipeline:
             else:
                 on_stage(Stage.ESCALATE, second.model)
                 attempts.append(await self._attempt(req, assessment, second, on_stage))
+        # end::escalate[]
         result = RunResult(
             assessment=assessment, assessor_failed=failed, warnings=warnings, attempts=tuple(attempts)
         )

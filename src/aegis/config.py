@@ -19,12 +19,15 @@ class OllamaConfig(Frozen):
     base_url: str = "http://localhost:11434"
     trusted_hosts: tuple[str, ...] = ()
 
+    # tag::local-host[]
     @model_validator(mode="after")
     def _must_be_local(self) -> OllamaConfig:
         host = urlparse(self.base_url).hostname or ""
         if host not in LOCAL_HOSTS | set(self.trusted_hosts):
             raise ValueError(f"Ollama host {host!r} is not local; add it to trusted_hosts if you control it")
         return self
+
+    # end::local-host[]
 
 
 class Limits(Frozen):
@@ -40,6 +43,7 @@ class Config(Frozen):
     limits: Limits = Limits()
     models: tuple[ModelSpec, ...] = Field(min_length=1)
 
+    # tag::consistent[]
     @model_validator(mode="after")
     def _consistent(self) -> Config:
         ids = [m.id for m in self.models]
@@ -57,6 +61,8 @@ class Config(Frozen):
         if not assessor.is_local:
             raise ValueError("the assessor sees every request, so it must be a local model")
         return self
+
+    # end::consistent[]
 
     def spec(self, model_id: str) -> ModelSpec:
         for m in self.models:

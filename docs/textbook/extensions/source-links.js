@@ -54,7 +54,8 @@ function fragmentLines (text, attrs) {
   if (!tag) return undefined
   const lines = text.split('\n')
   const start = lines.findIndex((l) => l.includes(`tag::${tag}[]`))
-  const end = lines.findIndex((l) => l.includes(`end::${tag}[]`))
+  // a tag may be used twice in a file: the link then spans both places
+  const end = lines.findLastIndex((l) => l.includes(`end::${tag}[]`))
   return start >= 0 && end > start ? [start + 2, end] : undefined
 }
 
