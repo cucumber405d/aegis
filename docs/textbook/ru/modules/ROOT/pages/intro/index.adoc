@@ -1,0 +1,6 @@
+= 0 О книге
+:assembly-docname: part-0-intro
+
+Главы этой части:
+
+* xref:index.adoc[]

@@ -1,0 +1,38 @@
+name: aegis
+title: Aegis
+version: ru
+display_version: Русский
+nav:
+  - modules/ROOT/nav.adoc
+asciidoc:
+  attributes:
+    lang: ru
+    # Asciidoctor's built-in labels are English
+    figure-caption: Рисунок
+    table-caption: Таблица
+    example-caption: Пример
+    note-caption: Примечание
+    tip-caption: Совет
+    important-caption: Важно
+    warning-caption: Внимание
+    caution-caption: Осторожно
+    toc-title: Содержание
+    version-label: Версия
+    aegis: link:https://github.com/cucumber405d/aegis[Aegis]
+    gh-blob: https://github.com/cucumber405d/aegis/blob/main
+    # Russian Wikipedia articles for key terms
+    w-llm: https://ru.wikipedia.org/wiki/Большая_языковая_модель
+    w-interval: https://ru.wikipedia.org/wiki/Доверительный_интервал
+    experimental: ''
+    source-highlighter: highlight.js
+# Code in the chapters comes from the repository by tag: include::example$repo/<path>[tag=...]
+ext:
+  collector:
+    # A leading "./" is relative to this file's directory
+    - scan:
+        dir: ./../../..
+        files:
+          - src/aegis/trust/logic.py
+          - src/aegis/trust/ladder.py
+          - tests/test_logic.py
+        into: modules/ROOT/examples/repo

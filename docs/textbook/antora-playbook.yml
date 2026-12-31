@@ -1,0 +1,59 @@
+# The Aegis textbook. One component per language: version = language, so the version selector switches the language.
+site:
+  title: "Aegis: выбор и проверка языковых моделей"
+  # The PDFs need a site URL too: Assembler turns a link to a chapter of another part into a link to that page
+  url: https://cucumber405d.github.io/aegis
+  start_page: aegis:ROOT:index.adoc
+  # For the site's templates (ui/partials). Keep equal to asciidoc.attributes below, which the PDFs use
+  keys:
+    author: Dmitry Ibikus
+    linkedin: https://www.linkedin.com/in/dmitry-ibikus-b3392a19/
+content:
+  sources:
+    # The repository this playbook lives in (worktree, uncommitted changes included)
+    - url: ./../..
+      branches: HEAD
+      start_paths: [docs/textbook/ru]
+antora:
+  extensions:
+    # Copies the repository files the chapters include (ext.collector in ru/antora.yml)
+    - require: /opt/antora/node_modules/@antora/collector-extension
+    # Numbers are written in the sources and checked against the navigation. gaps: chapters are written one by one,
+    # so a number may be missing but never out of order. Off in the finished book
+    - require: ./extensions/numbering.js
+      gaps: true
+    # Every listing included from the repository gets a GitHub link in its title
+    - require: ./extensions/source-links.js
+      repo_url: https://github.com/cucumber405d/aegis/blob/main
+      examples: { repo: . }
+    # The PDFs are off by default: scripts/build.sh --pdf enables "pdf" (one per part), --all also "book"
+    - id: pdf
+      enabled: false
+      require: /opt/antora/node_modules/@antora/pdf-extension
+      config_files: [./antora-assembler.yml]
+    - id: book
+      enabled: false
+      require: /opt/antora/node_modules/@antora/pdf-extension
+      config_files: [./antora-assembler-book.yml]
+asciidoc:
+  extensions:
+    - /opt/antora/node_modules/asciidoctor-kroki
+  attributes:
+    author: Dmitry Ibikus
+    author-linkedin: https://www.linkedin.com/in/dmitry-ibikus-b3392a19/
+    author-github: https://github.com/cucumber405d
+    book-tagline: Выбор и проверка языковых моделей
+    kroki-server-url: http://kroki:8000
+    # The SVG goes into the site: a reader needs no Kroki
+    kroki-fetch-diagram: true
+ui:
+  bundle:
+    url: /opt/antora/ui-bundle.zip
+  supplemental_files: ./ui
+runtime:
+  # An unresolved include or tag is a warning in Asciidoctor: here it fails the build
+  log:
+    level: warn
+    failure_level: warn
+output:
+  dir: ./build/site

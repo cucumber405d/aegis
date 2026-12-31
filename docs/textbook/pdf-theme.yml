@@ -1,0 +1,92 @@
+# PDF theme: the default one with Noto fonts from the image (Debian fonts-noto-core, fonts-noto-mono): full Cyrillic
+extends: default
+font:
+  catalog:
+    merge: true
+    Noto Serif:
+      normal: NotoSerif-Regular.ttf
+      bold: NotoSerif-Bold.ttf
+      italic: NotoSerif-Italic.ttf
+      bold_italic: NotoSerif-BoldItalic.ttf
+    # Diagrams: Mermaid SVGs ask for "Noto Sans" (the PDF's SVG engine only knows fonts of this catalog)
+    Noto Sans:
+      normal: NotoSans-Regular.ttf
+      bold: NotoSans-Bold.ttf
+      italic: NotoSans-Italic.ttf
+      bold_italic: NotoSans-BoldItalic.ttf
+    # Not "Noto Mono": that one has neither arrows nor box drawing
+    Noto Sans Mono:
+      normal: NotoSansMono-Regular.ttf
+      bold: NotoSansMono-Bold.ttf
+      italic: NotoSansMono-Regular.ttf
+      bold_italic: NotoSansMono-Bold.ttf
+    Noto Sans Math:
+      normal: NotoSansMath-Regular.ttf
+      bold: NotoSansMath-Regular.ttf
+      italic: NotoSansMath-Regular.ttf
+      bold_italic: NotoSansMath-Regular.ttf
+    Noto Sans Symbols 2:
+      normal: NotoSansSymbols2-Regular.ttf
+      bold: NotoSansSymbols2-Regular.ttf
+      italic: NotoSansSymbols2-Regular.ttf
+      bold_italic: NotoSansSymbols2-Regular.ttf
+  # Characters Noto Serif lacks: arrows, comparison signs, stars, check marks. Without a fallback they print as empty boxes
+  fallbacks: [Noto Sans Mono, Noto Sans Math, Noto Sans Symbols 2]
+base:
+  font-family: Noto Serif
+codespan:
+  font-family: Noto Sans Mono
+# Small enough for the 120 columns of the sources to break rarely
+code:
+  font-family: Noto Sans Mono
+  font-size: 8
+  line-height: 1.3
+heading:
+  font-family: Noto Serif
+# Every page names the author and the book (author in antora.yml); the page number stays on the outer edge
+footer:
+  recto:
+    left:
+      content: '{author} · Aegis'
+    right:
+      content: '{page-number}'
+  verso:
+    left:
+      content: '{page-number}'
+    right:
+      content: '{author} · Aegis'
+# The cover (the title page of the book and of every part): the emblem, the title (a part's name in blue as
+# the subtitle), the book's line, the author with links. The texts come from attributes in antora-playbook.yml
+# (book-tagline, author, author-*). The authors content goes through AsciiDoc substitutions, so it is AsciiDoc, not
+# HTML: HTML tags would be escaped and printed as text.
+title-page:
+  align: left
+  logo:
+    image: image:aegis-logo.svg[pdfwidth=1.5in]
+    top: 8%
+    align: left
+  title:
+    top: 38%
+    font-size: 38
+    font-color: '#2b3a4a'
+    font-style: bold
+    line-height: 1.1
+  subtitle:
+    font-size: 18
+    font-color: '#1f6fb2'
+    font-style: normal
+    margin-top: 6
+  authors:
+    margin-top: 28
+    font-size: 12
+    font-color: '#2b3a4a'
+    content:
+      name-only: "[.tagline]#{book-tagline}# +\n{nbsp} +\n*{author}* +\nlink:{author-linkedin}[LinkedIn] · link:{author-github}[GitHub]"
+  # The version line would read "Версия Русский, <date>": the language is not a version
+  revision:
+    display: none
+# The book's line on the cover
+role:
+  tagline:
+    font-size: 15
+    font-color: '#555555'

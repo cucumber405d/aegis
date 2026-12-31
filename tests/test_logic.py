@@ -117,6 +117,7 @@ SAME = {
 PEOPLE = {"en": r"Island: (.+?)\.", "de": r"Insel: (.+?)\.", "ru": r"острове: (.+?)\."}
 
 
+# tag::solver[]
 def solve_liars(text, language):
     people = re.search(PEOPLE[language], text, re.IGNORECASE)[1].split(", ")
     said = re.findall(SAYS[language], text)
@@ -137,6 +138,9 @@ def solve_liars(text, language):
     return answers
 
 
+# end::solver[]
+
+
 def solve(q):
     if q.method is Method.BELIEF or q.family == "belief":
         return solve_order(q.ask, q.language)
@@ -144,6 +148,7 @@ def solve(q):
 
 
 @pytest.mark.parametrize("seed", SEEDS)
+# tag::check[]
 def test_every_answer_is_confirmed_by_the_second_solver(seed):
     checked = Counter()
     for q in generate_logic(18, seed):
@@ -159,6 +164,9 @@ def test_every_answer_is_confirmed_by_the_second_solver(seed):
             assert answers == {expected.casefold()}, q.ask
         checked[q.method, q.family] += 1
     assert len(checked) == 9 * 3 + 2  # nine methods with three families; belief and its twin
+
+
+# end::check[]
 
 
 def numbers(q):

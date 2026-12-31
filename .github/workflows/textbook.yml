@@ -1,0 +1,47 @@
+# The textbook: site, one PDF per part and the whole book, built exactly as locally. It also runs when code changes that
+# the chapters include, so a removed tag breaks the pull request and not the book.
+name: Textbook
+
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - "docs/textbook/**"
+      - "src/aegis/**"
+      - "tests/test_logic.py"
+      - ".github/workflows/textbook.yml"
+  pull_request:
+    paths: *paths
+
+permissions:
+  contents: read
+
+concurrency:
+  group: textbook-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Site and PDFs
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build
+        run: docs/textbook/scripts/build.sh --all
+
+      # Antora 3.1 once produced no PDF and no error: check the result, not the exit code
+      - name: Check the PDFs
+        run: |
+          exports=docs/textbook/build/site/aegis/ru/_exports
+          expected=$(grep -c '^\* ' docs/textbook/ru/modules/ROOT/nav.adoc)
+          ls -l "$exports"
+          [ "$(find "$exports" -name 'part-*.pdf' -size +10k | wc -l)" -eq "$expected" ]
+          [ -s "$exports/index.pdf" ]
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: textbook
+          path: docs/textbook/build/site
+          retention-days: 14
