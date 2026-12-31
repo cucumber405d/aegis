@@ -11,6 +11,7 @@ import httpx
 from .config import Config, aegis_home, load_config
 from .evals import StrategyReport, load_cases, qualify
 from .hardware import Hardware, exceeds_gpu, probe, pull_problems
+from .heat import HeatWatch, ReadHeat, read_heat
 from .llm import Assessor, Caller, LlmAssessor, LlmCaller, model_factory
 from .ollama import OllamaClient, Progress
 from .pipeline import Pipeline
@@ -32,6 +33,7 @@ class Service:
         cloud_ready: bool,
         hardware: Callable[[], Hardware],
         config_path: Path | None = None,
+        heat: ReadHeat = read_heat,
     ) -> None:
         self.config = config
         self.assessor = assessor
@@ -41,6 +43,7 @@ class Service:
         self.config_path = config_path
         self._ollama = ollama
         self._hardware = hardware
+        self._heat = heat
         self._pulling: set[str] = set()
         self._probed: Hardware | None = None
         self.pipeline = Pipeline(config, assessor, caller, self.statuses, cloud_ready, machine=self.machine)
@@ -122,6 +125,7 @@ class Service:
         )
         report = ScanReport(
             hardware=hw,
+            heat=await asyncio.to_thread(self._heat),
             ollama_up=up,
             ollama_version=await self._ollama.version(),
             models=models,
@@ -134,7 +138,9 @@ class Service:
         """Measure the installed models of the config and remember the result for routing."""
         installed = await self._ollama.installed()
         hw = await self._probe()
-        self.state.bench = await benchmark(self._ollama, self.config, installed, hw.gpu, on_step)
+        async with HeatWatch(self._heat, self.config.limits.max_gpu_temp_c) as watch:
+            bench = await benchmark(self._ollama, self.config, installed, hw.gpu, on_step)
+        self.state.bench = bench.model_copy(update={"peak_c": watch.peak.celsius if watch.peak else None})
         self.save_state()
         return await self.scan()
 
@@ -201,6 +207,8 @@ class Service:
             max_tokens=self.config.limits.reserve_output_tokens,
             on_answer=on_answer,
             suite=suite,
+            heat=self._heat,
+            max_gpu_temp_c=self.config.limits.max_gpu_temp_c,
         )
 
     def save_state(self) -> None:

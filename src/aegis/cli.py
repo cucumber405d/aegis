@@ -14,6 +14,7 @@ from rich.console import Console
 from . import __version__
 from .config import aegis_home
 from .evals import eval_fixed, eval_router, eval_routing, load_cases
+from .heat import heat_text
 from .screen import WIDTH, screen
 from .service import Service, build_service
 from .trust.ladder import logic_report
@@ -154,8 +155,9 @@ async def _scan(service: Service, args: argparse.Namespace) -> int:
 
 async def _test(service: Service, args: argparse.Namespace) -> int:
     def progress(step: Progress) -> None:
-        line = f"{step.done}/{step.total}  {step.settings.name:<24} {step.label:<8} {step.left}"
-        print(f"\r{line:<70}", end="", file=sys.stderr, flush=True)
+        line = f"{step.done}/{step.total}  {step.settings.name:<24} {step.label:<8} "
+        line += f"{heat_text(step.gpu_c, step.gpu_w):<13} {step.left}"
+        print(f"\r{line:<78}", end="", file=sys.stderr, flush=True)
 
     modes = {"on": (True,), "off": (False,), "both": (False, True)}[args.think]
     try:
@@ -241,6 +243,7 @@ def main() -> None:
     args = parser().parse_args()
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")  # Windows consoles default to a legacy code page
+        sys.stderr.reconfigure(encoding="utf-8")
     try:
         home = aegis_home(os.environ)
         home.mkdir(parents=True, exist_ok=True)

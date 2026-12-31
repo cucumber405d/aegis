@@ -11,6 +11,7 @@ from typing import NamedTuple
 
 from pydantic import ValidationError
 
+from ..heat import HeatWatch, ReadHeat
 from ..ollama import OllamaClient
 from ..types import AegisError, Frozen
 from . import logic, questions
@@ -60,6 +61,8 @@ class Progress(Frozen):
     settings: Settings
     label: Label
     left: str
+    gpu_c: float | None = None
+    gpu_w: float | None = None
 
 
 class TestRun(Frozen):
@@ -86,6 +89,8 @@ async def run_test(
     max_tokens: int,
     on_answer: OnAnswer,
     suite: str = "trust",
+    heat: ReadHeat,
+    max_gpu_temp_c: float,
     clock: Callable[[], float] = time.monotonic,
 ) -> TestRun:
     chosen = SUITES[suite]
@@ -104,37 +109,52 @@ async def run_test(
     ]
     open_calls = [w for w in wanted if (w[0], w[1].id, w[2]) not in known]
     done, failures, started = len(wanted) - len(open_calls), 0, clock()
-    with path.open("a", encoding="utf-8", newline="\n") as file:
-        for number, (s, question, repeat) in enumerate(open_calls, 1):
-            try:
-                reply = await client.chat(
-                    model, question.prompt, temperature=s.temperature, thinking=s.thinking,
-                    seed=seed + repeat, max_tokens=max_tokens,
-                    history=getattr(question, "history", ()),
+    async with HeatWatch(heat, max_gpu_temp_c) as watch:
+        with path.open("a", encoding="utf-8", newline="\n") as file:
+            for number, (s, question, repeat) in enumerate(open_calls, 1):
+                try:
+                    reply = await client.chat(
+                        model, question.prompt, temperature=s.temperature, thinking=s.thinking,
+                        seed=seed + repeat, max_tokens=max_tokens,
+                        history=getattr(question, "history", ()),
+                    )  # fmt: skip
+                except AegisError as exc:
+                    failures += 1
+                    if failures >= MAX_FAILURES:
+                        raise AegisError(
+                            f"The test stopped after {failures} failures in a row. Last: {exc}",
+                            "Check Ollama. The same command continues the test.",
+                        ) from exc
+                    continue  # not stored: the next run asks again
+                failures = 0
+                gpu = watch.take()
+                warmth = {"gpu_c": gpu.celsius, "gpu_w": gpu.watts} if gpu else {}
+                record = Record(
+                    question=question.id, group=question.group, settings=s, repeat=repeat,
+                    label=chosen.grade(question, reply.text, reply.finish), answer=reply.text.strip()[:MAX_ANSWER],
+                    seconds=reply.seconds, tokens=reply.tokens, **warmth,
                 )  # fmt: skip
-            except AegisError as exc:
-                failures += 1
-                if failures >= MAX_FAILURES:
-                    raise AegisError(
-                        f"The test stopped after {failures} failures in a row. Last: {exc}",
-                        "Check Ollama. The same command continues the test.",
-                    ) from exc
-                continue  # not stored: the next run asks again
-            failures = 0
-            record = Record(
-                question=question.id, group=question.group, settings=s, repeat=repeat,
-                label=chosen.grade(question, reply.text, reply.finish), answer=reply.text.strip()[:MAX_ANSWER],
-                seconds=reply.seconds, tokens=reply.tokens,
-            )  # fmt: skip
-            known[(s, question.id, repeat)] = record
-            file.write(record.model_dump_json() + "\n")
-            file.flush()
-            rest = (clock() - started) / number * (len(open_calls) - number)
-            on_answer(
-                Progress(
-                    done=done + number, total=len(wanted), settings=s, label=record.label, left=_left(rest)
+                known[(s, question.id, repeat)] = record
+                file.write(record.model_dump_json() + "\n")
+                file.flush()
+                rest = (clock() - started) / number * (len(open_calls) - number)
+                on_answer(
+                    Progress(
+                        done=done + number,
+                        total=len(wanted),
+                        settings=s,
+                        label=record.label,
+                        left=_left(rest),
+                        **warmth,
+                    )
                 )
-            )
+                if watch.too_hot and number < len(open_calls):
+                    raise AegisError(
+                        f"The GPU reached {watch.peak.celsius:.0f} °C, the limit is {max_gpu_temp_c:.0f} °C. "
+                        f"The test stopped after {done + number} of {len(wanted)} answers, they are kept.",
+                        "Let the card cool down, clean the fans or cap the power as administrator "
+                        "(nvidia-smi -pl <watts>). The same command continues the test.",
+                    )
     records = tuple(known[key] for s, q, r in wanted if (key := (s, q.id, r)) in known)
     if not records:
         raise AegisError(f"{model} gave no answer.", "Check Ollama and try again.")

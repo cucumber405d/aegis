@@ -9,6 +9,7 @@ import pytest
 from textual.widgets import Button, Checkbox, RichLog, Static, TextArea
 
 from aegis.hardware import Hardware
+from aegis.heat import Heat
 from aegis.pipeline import Stage
 from aegis.progress import Mark, ProgressModel, bar
 from aegis.tui.app import AegisApp
@@ -331,6 +332,18 @@ async def test_model_test_runs_from_the_models_dialog(make_app):
         await until(pilot, lambda: isinstance(app.screen, ReportDialog), "the report")
         assert "Aegis Model Test" in app.screen.content.plain
         assert not app.testing
+
+
+async def test_the_temperature_is_shown_while_a_model_is_tested(make_app, monkeypatch):
+    app = make_app(heat=lambda: Heat(celsius=71, watts=180))
+    seen = []
+    async with app.run_test(size=SIZE) as pilot:
+        redraw = app._redraw_progress
+        monkeypatch.setattr(app, "_redraw_progress", lambda: (seen.append(app.progress_model.pull), redraw()))
+        app.start_test("tiny")
+        await until(pilot, lambda: isinstance(app.screen, ReportDialog), "the report")
+        assert "hottest 71 °C" in app.screen.content.plain
+    assert any("71 °C, 180 W" in step[1] for step in seen if step)
 
 
 async def test_escape_stops_a_model_test_and_keeps_the_answers(make_app):

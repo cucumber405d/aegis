@@ -19,6 +19,7 @@ from textual.widgets import DirectoryTree, Footer, RichLog, Static, TextArea
 
 from .. import __version__
 from ..config import default_config_text
+from ..heat import heat_text
 from ..pipeline import Stage
 from ..progress import ProgressModel
 from ..screen import screen
@@ -417,7 +418,10 @@ class AegisApp(App[None]):
     @work(exclusive=True, group="models")
     async def _test_worker(self, model_id: str) -> None:
         def on_answer(step: Progress) -> None:
-            status = f"{step.done}/{step.total} {step.settings.name}, {step.left}"
+            gpu = heat_text(step.gpu_c, step.gpu_w)
+            status = ", ".join(
+                filter(None, (f"{step.done}/{step.total} {step.settings.name}", gpu, step.left))
+            )
             self.progress_model.pull = (model_id, status, step.done * 100 // step.total)
             self._redraw_progress()
 

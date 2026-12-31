@@ -9,6 +9,7 @@ from enum import StrEnum
 
 from .config import Config
 from .hardware import MIN_DRIVER, VRAM_FACTOR, Hardware, driver_too_old, exceeds_gpu
+from .heat import Heat
 from .ollama import Loaded, OllamaClient
 from .types import AegisError, Frozen
 
@@ -51,6 +52,7 @@ class Bench(Frozen):
     models: tuple[ModelBench, ...]
     worker: str | None = None
     others: tuple[str, ...] = ()  # models outside the config that were in memory
+    peak_c: float | None = None  # hottest moment of the GPU while measuring
     switch_s: float | None = None  # loading time of one assessor -> worker round trip
 
 
@@ -71,6 +73,7 @@ class Finding(Frozen):
 
 class ScanReport(Frozen):
     hardware: Hardware
+    heat: Heat | None = None
     ollama_up: bool
     ollama_version: str | None = None
     models: tuple[ModelFit, ...]
@@ -162,7 +165,19 @@ async def benchmark(
 
 def findings(report: ScanReport, config: Config) -> list[Finding]:
     """What is fine, what to fix and how. Urgent first."""
-    found = [*_gpu_findings(report), *_model_findings(report, config), *_bench_findings(report, config)]
+    found = [
+        *_gpu_findings(report),
+        *_model_findings(report, config),
+        *_bench_findings(report, config),
+    ]
+    if report.heat and report.heat.celsius >= config.limits.max_gpu_temp_c:
+        found.append(
+            Finding(
+                level=Level.WARN,
+                text=f"The GPU is hot: {report.heat.celsius:.0f} °C.",
+                fix="Clean the fans, or cap the power as administrator: nvidia-smi -pl <watts>.",
+            )
+        )
     disk = report.hardware.free_disk_gb
     if disk is not None and disk < LOW_DISK_GB:
         found.append(

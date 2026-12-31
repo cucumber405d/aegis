@@ -35,7 +35,8 @@ request
 - `questions.py` writes documents and tasks from random data, so the right answer is known and the model cannot have seen it. A seed repeats a run exactly.
 - `grade.py` compares values. Numbers, dates and names count in any usual format. No model judges.
 - `stats.py` gives every share its interval and compares settings on the same questions. If the interval of the difference contains zero, the page says so. "Not proven" is not "equal", so it names two settings: the most reliable one and the best clearly faster one, with the possible loss.
-- `run.py` stores every answer in `~/.aegis/tests/` with the build of the model.
+- `run.py` stores every answer in `~/.aegis/tests/` with the build of the model and the hottest GPU reading.
+- `heat.py` reads the card every five seconds. Two readings in a row at `limits.max_gpu_temp_c` (85) stop the test, the answers are kept. Only NVIDIA cards; the CPU temperature needs a driver of another program on Windows and is left out.
 
 The test shows how often a model is right on such tasks. It does not prove a single answer.
 

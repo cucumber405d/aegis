@@ -12,6 +12,7 @@ limits:
   max_input_chars: 400000
   reserve_output_tokens: 8192  # includes the reasoning of thinking models
   call_timeout_s: 300
+  max_gpu_temp_c: 85  # `aegis test` stops there and keeps the answers
 
 # tier = highest difficulty (1-4) the model is trusted with. These are starting values:
 # correct them with `aegis eval`.
