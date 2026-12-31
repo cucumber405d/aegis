@@ -1,0 +1,82 @@
+= 9.1 Термины, компоненты и команды
+:description: Указатель: термины книги с английскими названиями, файлы программы, команды и главы, где о них рассказано.
+
+*Указатель* (*_index_*) связывает слово, файл или команду с главой, где о них рассказано подробно.
+
+[[ref-terms]]
+== 9.1.1 Термины
+
+.Термины по алфавиту
+[cols="4,4,7,2"]
+|===
+| Термин | По-английски | Коротко | Глава
+
+| Галлюцинация | hallucination | Выдуманное утверждение, которое звучит как верное | xref:testing/trust.adoc[5.1]
+| Доверительный интервал | confidence interval | Диапазон значений, согласный с данными | xref:testing/grading.adoc[5.3]
+| Кандидат | candidate | Установленная модель, которая ещё не сдала экзамен | xref:build/lifecycle.adoc[4.4]
+| Каскад | cascade | Сначала дешёвая модель, при плохом ответе сильнее | xref:design/approaches.adoc[2.2]
+| Класс данных | data class | Отметка запроса: закрытый или публичный | xref:design/privacy.adoc[2.3]
+| Ловушка | trap | Вопрос, на который в документе нет ответа | xref:testing/known-answers.adoc[5.2]
+| Локальная модель | local model | Модель, которая работает на своём компьютере | xref:task/configurations.adoc[1.3]
+| Маршрутизация | routing | Выбор модели под запрос | xref:task/routing.adoc[1.1]
+| Недооценка | under-routing | Трудный запрос ушёл слабой модели | xref:testing/routing-quality.adoc[5.7]
+| Окно контекста | context window | Сколько токенов модель видит сразу | xref:environment/ollama.adoc[3.2]
+| Оценщик | assessor | Малая модель, которая оценивает запрос | xref:build/assessor.adoc[4.2]
+| Переоценка | over-routing | Простой запрос ушёл сильной модели | xref:testing/routing-quality.adoc[5.7]
+| Подмена инструкций | prompt injection | Указания модели, спрятанные в тексте | xref:build/input.adoc[4.1]
+| Провокация | adversarial test | Задача, в которой что-то мешает рассуждать | xref:testing/provocations.adoc[5.5]
+| Рассуждения | thinking | Скрытый ход мыслей перед ответом | xref:testing/settings.adoc[5.4]
+| Сложность | difficulty | Оценка запроса от 1 до 4 | xref:design/approaches.adoc[2.2]
+| Структурированный ответ | structured output | Ответ модели по заданной схеме | xref:build/assessor.adoc[4.2]
+| Температура | temperature | Настройка случайности ответа | xref:testing/settings.adoc[5.4]
+| Уровень модели | tier | Наибольшая сложность, которую модели доверяют | xref:task/configurations.adoc[1.3]
+| Фронтир-модель | frontier model | Одна из сильнейших моделей, обычно облачная | xref:task/configurations.adoc[1.3]
+| Эскалация | escalation | Передача запроса более сильной модели | xref:build/answer.adoc[4.3]
+| Эталон | ground truth | Заранее известный верный ответ | xref:testing/known-answers.adoc[5.2]
+|===
+
+[[ref-components]]
+== 9.1.2 Компоненты
+
+Пути даны от папки `src/aegis`.
+
+.Файлы программы
+[cols="5,6,2"]
+|===
+| Файл | Работа | Глава
+
+| `checks.py` | Проверки ответа | xref:build/answer.adoc[4.3]
+| `config.py` | Настройки и их проверка | xref:design/types.adoc[2.4]
+| `evals.py` | Качество маршрутизации, экзамен модели | xref:testing/routing-quality.adoc[5.7]
+| `guard.py` | Проверка входа | xref:build/input.adoc[4.1]
+| `hardware.py`, `scan.py` | Железо, замер, советы | xref:build/scanner.adoc[4.5]
+| `heat.py` | Температура видеокарты | xref:environment/ollama.adoc[3.2]
+| `llm.py` | Обращения к моделям | xref:build/assessor.adoc[4.2]
+| `pipeline.py` | Путь запроса и эскалация | xref:design/architecture.adoc[2.1]
+| `router.py` | Запреты и выбор модели | xref:design/approaches.adoc[2.2]
+| `service.py` | Сборка программы, загрузка моделей | xref:build/lifecycle.adoc[4.4]
+| `trust/questions.py` | Вопросы с известным ответом | xref:testing/known-answers.adoc[5.2]
+| `trust/grade.py`, `trust/stats.py` | Оценка и статистика | xref:testing/grading.adoc[5.3]
+| `trust/logic.py`, `trust/ladder.py` | Логические провокации | xref:testing/provocations.adoc[5.5]
+| `tui/` | Консольный интерфейс | xref:build/console.adoc[4.6]
+| `types.py` | Типы данных | xref:design/types.adoc[2.4]
+|===
+
+[[ref-commands]]
+== 9.1.3 Команды
+
+.Команды программы
+[cols="4,6,2"]
+|===
+| Команда | Действие | Глава
+
+| `aegis` | Консольный интерфейс | xref:build/console.adoc[4.6]
+| `aegis run` | Выбрать модель и ответить | xref:design/architecture.adoc[2.1]
+| `aegis route` | Только выбор модели | xref:operation/failures.adoc[7.2]
+| `aegis models` | Состояния моделей | xref:build/lifecycle.adoc[4.4]
+| `aegis pull` | Скачать модель и проверить её | xref:build/lifecycle.adoc[4.4]
+| `aegis qualify` | Повторить экзамен | xref:build/lifecycle.adoc[4.4]
+| `aegis scan` | Паспорт компьютера и замер | xref:build/scanner.adoc[4.5]
+| `aegis test` | Можно ли верить модели | xref:testing/trust.adoc[5.1]
+| `aegis eval` | Качество маршрутизации | xref:testing/routing-quality.adoc[5.7]
+|===

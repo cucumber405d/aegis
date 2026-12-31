@@ -235,6 +235,7 @@ def test_hardware_warnings():
     assert "unknown" in pull_problems(model, Hardware())[1]
 
 
+# tag::mock-http[]
 def ollama_client(handler):
     return OllamaClient(
         httpx.AsyncClient(base_url="http://localhost:11434", transport=httpx.MockTransport(handler))
@@ -254,6 +255,9 @@ async def test_ollama_client_lists_and_pulls():
     assert await client.installed() == {"a", "b:4b"}
     await client.pull("b:4b", lambda *e: seen.append(e))
     assert seen == [("pulling", 1, 2), ("success", 0, 0)]
+
+
+# end::mock-http[]
 
 
 @pytest.mark.parametrize("body", ['{"error": "no such model"}', '{"status": "pulling"}'])

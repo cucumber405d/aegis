@@ -17,11 +17,13 @@ jobs:
     name: Test (${{ matrix.os }}, Python ${{ matrix.python }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
+    # tag::matrix[]
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
         python: ["3.11", "3.13"]
+    # end::matrix[]
     steps:
       - uses: actions/checkout@v7
 
@@ -29,6 +31,7 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
 
+      # tag::steps[]
       - name: Install the locked dependencies
         run: uv sync --locked
 
@@ -40,6 +43,7 @@ jobs:
       # No models and no network: everything external is faked
       - name: Test
         run: uv run pytest -q
+      # end::steps[]
 
       # Expected and actual screenshots side by side, to see why a UI test failed
       - name: Keep the screenshot report

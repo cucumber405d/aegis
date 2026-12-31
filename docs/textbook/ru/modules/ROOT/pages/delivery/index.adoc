@@ -1,0 +1,7 @@
+= 6 Качество кода и поставка
+:assembly-docname: part-6-delivery
+
+Главы этой части:
+
+* xref:delivery/tests.adoc[]
+* xref:delivery/changes.adoc[]

@@ -34,6 +34,7 @@ CONFIG = Config(
 )
 
 
+# tag::fake-assessor[]
 class FakeAssessor:
     def __init__(self, difficulty: int = 1, task: TaskType = TaskType.CHAT, error: Exception | None = None):
         self.difficulty, self.task, self.error = difficulty, task, error
@@ -42,6 +43,9 @@ class FakeAssessor:
         if self.error:
             raise self.error
         return Assessment(task=self.task, difficulty=self.difficulty, reason="fake")
+
+
+# end::fake-assessor[]
 
 
 class FakeCaller:

@@ -18,10 +18,8 @@ antora:
   extensions:
     # Copies the repository files the chapters include (ext.collector in ru/antora.yml)
     - require: /opt/antora/node_modules/@antora/collector-extension
-    # Numbers are written in the sources and checked against the navigation. gaps: chapters are written one by one,
-    # so a number may be missing but never out of order. Off in the finished book
+    # Numbers are written in the sources and checked against the navigation
     - require: ./extensions/numbering.js
-      gaps: true
     # Every listing included from the repository gets a GitHub link in its title
     - require: ./extensions/source-links.js
       repo_url: https://github.com/cucumber405d/aegis/blob/main
