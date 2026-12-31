@@ -3,4 +3,10 @@
 
 Главы этой части:
 
+* xref:testing/trust.adoc[]
+* xref:testing/known-answers.adoc[]
+* xref:testing/grading.adoc[]
+* xref:testing/settings.adoc[]
 * xref:testing/provocations.adoc[]
+* xref:testing/test-errors.adoc[]
+* xref:testing/routing-quality.adoc[]
