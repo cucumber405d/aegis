@@ -16,8 +16,9 @@ from .config import aegis_home
 from .evals import eval_fixed, eval_router, eval_routing, load_cases
 from .screen import WIDTH, screen
 from .service import Service, build_service
+from .trust.ladder import logic_report
 from .trust.report import report
-from .trust.run import Progress
+from .trust.run import SUITES, Progress
 from .types import AegisError, Attachment, DataClass, ModelStatus, RouteRequest
 
 
@@ -45,7 +46,11 @@ def parser() -> argparse.ArgumentParser:
     s.add_argument("--bench", action="store_true", help="measure the installed models (minutes)")
     t = sub.add_parser("test", help="how far a model can be trusted, and with which settings")
     t.add_argument("model")
-    t.add_argument("--full", action="store_true", help="200 questions with repeats instead of 60 (hours)")
+    t.add_argument(
+        "--suite", choices=tuple(SUITES), default="trust",
+        help="trust: does it keep to a document; logic: at which provocation does it break",
+    )  # fmt: skip
+    t.add_argument("--full", action="store_true", help="many more questions (hours)")
     t.add_argument("--seed", type=int, default=1, help="another number asks other questions")
     t.add_argument("--temp", type=_temperatures, default=(0.0, 0.7), help="temperatures, e.g. 0,0.4,1")
     t.add_argument("--think", choices=("on", "off", "both"), default="both")
@@ -155,13 +160,19 @@ async def _test(service: Service, args: argparse.Namespace) -> int:
     modes = {"on": (True,), "off": (False,), "both": (False, True)}[args.think]
     try:
         run = await service.test(
-            args.model, progress, full=args.full, seed=args.seed, temperatures=args.temp, thinking=modes
+            args.model,
+            progress,
+            full=args.full,
+            seed=args.seed,
+            temperatures=args.temp,
+            thinking=modes,
+            suite=args.suite,
         )
     except (asyncio.CancelledError, KeyboardInterrupt):
         _note("\nStopped. The same command continues where it ended.")
         raise
     _note("")
-    _console().print(report(run))
+    _console().print((logic_report if args.suite == "logic" else report)(run))
     _note(f"Every answer: {run.path}")
     return 0
 

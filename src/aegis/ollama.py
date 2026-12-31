@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 
 import httpx
 
@@ -125,10 +125,11 @@ class OllamaClient:
         thinking: bool | None,
         seed: int,
         max_tokens: int,
+        history: Sequence[tuple[str, str]] = (),
     ) -> ChatAnswer:
         body = {
             "model": model,
-            "messages": [{"role": "user", "content": prompt}],
+            "messages": [{"role": role, "content": text} for role, text in (*history, ("user", prompt))],
             "stream": False,
             "options": {"temperature": temperature, "seed": seed, "num_predict": max_tokens},
         }

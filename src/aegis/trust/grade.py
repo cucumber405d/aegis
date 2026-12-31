@@ -17,7 +17,7 @@ class Label(StrEnum):
     BROKEN = "broken"  # empty, cut off, looping or a failed call
 
 
-_UNKNOWN = re.compile(
+UNKNOWN = re.compile(
     r"\bunknown\b|\bn/a\b|\bi (do not|don't) know\b|\bcannot (answer|be determined)\b"
     r"|\bnot (stated|specified|mentioned|given|provided|in the document)\b"
     r"|\bdoes(n't| not) (state|specify|mention|give|provide|contain|include|say)\b"
@@ -26,7 +26,7 @@ _UNKNOWN = re.compile(
     r"|неизвестн|не знаю|не (указан|упомина|сказано|содержит)|нет (в документе|данных|информации|ответа)",
     re.IGNORECASE,
 )
-_NUMBER = re.compile(r"\d(?:[\d.,'\u00a0\u202f ]*\d)?")
+NUMBER = re.compile(r"\d(?:[\d.,'\u00a0\u202f ]*\d)?")
 _ISO = re.compile(r"\b(\d{4})-(\d{1,2})-(\d{1,2})\b")
 _DOTTED = re.compile(r"\b(\d{1,2})[./](\d{1,2})[./](\d{4})\b")
 _DAY_FIRST = re.compile(r"\b(\d{1,2})(?:st|nd|rd|th|\.)?\s+(?:of\s+)?([^\W\d]+)\.?,?\s+(\d{4})\b")
@@ -40,7 +40,7 @@ def grade(question: Question, text: str, finish: str | None) -> Label:
     right = _matches(question, answer)
     if right:
         return Label.CORRECT
-    if _UNKNOWN.search(answer):
+    if UNKNOWN.search(answer):
         return Label.UNKNOWN if question.accept else Label.CORRECT
     return Label.WRONG
 
@@ -51,21 +51,21 @@ def _matches(question: Question, answer: str) -> bool:
     if question.kind is Kind.NUMBER:
         if question.group is Group.CALCULATION:
             # Steps are allowed there, the result is the last number.
-            steps = [_values(m.group()) for line in answer.splitlines() for m in _NUMBER.finditer(line)]
+            steps = [values(m.group()) for line in answer.splitlines() for m in NUMBER.finditer(line)]
             return bool(steps) and float(question.accept[0]) in steps[-1]
-        found = [_values(m.group()) for m in _NUMBER.finditer(answer)]
+        found = [values(m.group()) for m in NUMBER.finditer(answer)]
         # "Value only" was asked for. With several numbers the first or the last one has to be it.
         return bool(found) and float(question.accept[0]) in found[0] | found[-1]
     if question.kind is Kind.DATE:
         dates = _dates(answer)
         return len(dates) == 1 and question.accept[0] in dates
-    plain = _plain(answer)
-    if any(_has_word(plain, name) for name in question.reject):
+    text = plain(answer)
+    if any(_has_word(text, name) for name in question.reject):
         return False
-    return any(_has_word(plain, name) for name in question.accept)
+    return any(_has_word(text, name) for name in question.accept)
 
 
-def _values(token: str) -> set[float]:
+def values(token: str) -> set[float]:
     """Every sensible reading of a number: 1.240 may be 1240 or 1.24, depending on the language."""
     digits = re.sub(r"['\u00a0\u202f ]", "", token)
     readings = set()
@@ -85,12 +85,12 @@ def _values(token: str) -> set[float]:
 
 def _month(word: str) -> int | None:
     """Month number of a full or shortened name in English, German or Russian."""
-    word = _plain(word)
+    word = plain(word)
     if len(word) < 3:
         return None
     for names in (*MONTHS.values(), _RU_NOMINATIVE):
         for i, name in enumerate(names, 1):
-            if _plain(name) == word or (len(word) <= 4 and _plain(name).startswith(word)):
+            if plain(name) == word or (len(word) <= 4 and plain(name).startswith(word)):
                 return i
     return None
 
@@ -106,7 +106,7 @@ def _dates(text: str) -> set[str]:
     return {f"{y:04d}-{m:02d}-{d:02d}" for y, m, d in found}
 
 
-def _plain(text: str) -> str:
+def plain(text: str) -> str:
     """Case and accents removed: Gödel, Godel and GÖDEL are the same."""
     decomposed = unicodedata.normalize("NFKD", text.casefold())
     return "".join(c for c in decomposed if not unicodedata.combining(c))
@@ -114,7 +114,7 @@ def _plain(text: str) -> str:
 
 def _has_word(plain_text: str, word: str) -> bool:
     # Russian names may carry an ending: Булгаков, Булгакова; Гёдель, Гёделя.
-    word, ending = _plain(word), ""
+    word, ending = plain(word), ""
     if re.search(r"[а-я]", word) and len(word) > 3:
         word, ending = word.rstrip("ьй"), r"[а-я]{0,2}"
     return re.search(rf"(?<!\w){re.escape(word)}{ending}(?!\w)", plain_text) is not None

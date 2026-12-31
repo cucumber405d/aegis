@@ -7,17 +7,36 @@ import re
 import time
 from collections.abc import Callable, Sequence
 from pathlib import Path
+from typing import NamedTuple
 
 from pydantic import ValidationError
 
 from ..ollama import OllamaClient
 from ..types import AegisError, Frozen
+from . import logic, questions
 from .grade import Label, grade
-from .questions import VERSION, Question, generate
+from .logic import LogicQuestion, generate_logic, grade_logic
+from .questions import Question, generate
 from .stats import Record, Settings
 
-QUICK, FULL = 60, 200
-FULL_REPEATS = 3
+AnyQuestion = Question | LogicQuestion
+
+
+class Suite(NamedTuple):
+    """What is asked and how it is graded."""
+
+    version: int
+    make: Callable[[int, int], Sequence[AnyQuestion]]  # size, seed
+    grade: Callable[..., Label]
+    quick: int
+    full: int
+    full_repeats: int  # above temperature 0
+
+
+SUITES = {
+    "trust": Suite(questions.VERSION, generate, grade, quick=60, full=200, full_repeats=3),
+    "logic": Suite(logic.VERSION, generate_logic, grade_logic, quick=9, full=36, full_repeats=1),
+}
 MAX_ANSWER = 8000  # characters kept in the result file
 MAX_FAILURES = 5  # in a row: then the server is the problem, not the model
 
@@ -32,6 +51,7 @@ class Header(Frozen):
     questions: int
     seed: int
     max_tokens: int
+    suite: str = "trust"  # files from before the logic suite do not have it
 
 
 class Progress(Frozen):
@@ -46,7 +66,7 @@ class TestRun(Frozen):
     __test__ = False  # not a test class for pytest
 
     header: Header
-    questions: tuple[Question, ...]
+    questions: tuple[AnyQuestion, ...]
     records: tuple[Record, ...]
     path: Path
 
@@ -65,21 +85,22 @@ async def run_test(
     seed: int,
     max_tokens: int,
     on_answer: OnAnswer,
+    suite: str = "trust",
     clock: Callable[[], float] = time.monotonic,
 ) -> TestRun:
-    count = FULL if full else QUICK
+    chosen = SUITES[suite]
+    asked = chosen.make(chosen.full if full else chosen.quick, seed)
     header = Header(
-        version=VERSION, model=model, digest=digest, ollama=await client.version(),
-        questions=count, seed=seed, max_tokens=max_tokens,
+        version=chosen.version, model=model, digest=digest, ollama=await client.version(),
+        questions=len(asked), seed=seed, max_tokens=max_tokens, suite=suite,
     )  # fmt: skip
-    questions = generate(count, seed)
     path, known = _open(folder, header)
     # At temperature 0 a repeat shows almost nothing new.
     wanted = [
         (s, q, r)
         for s in settings
-        for r in range(FULL_REPEATS if full and s.temperature > 0 else 1)
-        for q in questions
+        for r in range(chosen.full_repeats if full and s.temperature > 0 else 1)
+        for q in asked
     ]
     open_calls = [w for w in wanted if (w[0], w[1].id, w[2]) not in known]
     done, failures, started = len(wanted) - len(open_calls), 0, clock()
@@ -89,6 +110,7 @@ async def run_test(
                 reply = await client.chat(
                     model, question.prompt, temperature=s.temperature, thinking=s.thinking,
                     seed=seed + repeat, max_tokens=max_tokens,
+                    history=getattr(question, "history", ()),
                 )  # fmt: skip
             except AegisError as exc:
                 failures += 1
@@ -101,7 +123,7 @@ async def run_test(
             failures = 0
             record = Record(
                 question=question.id, group=question.group, settings=s, repeat=repeat,
-                label=grade(question, reply.text, reply.finish), answer=reply.text.strip()[:MAX_ANSWER],
+                label=chosen.grade(question, reply.text, reply.finish), answer=reply.text.strip()[:MAX_ANSWER],
                 seconds=reply.seconds, tokens=reply.tokens,
             )  # fmt: skip
             known[(s, question.id, repeat)] = record
@@ -116,13 +138,15 @@ async def run_test(
     records = tuple(known[key] for s, q, r in wanted if (key := (s, q.id, r)) in known)
     if not records:
         raise AegisError(f"{model} gave no answer.", "Check Ollama and try again.")
-    return TestRun(header=header, questions=tuple(questions), records=records, path=path)
+    return TestRun(header=header, questions=tuple(asked), records=records, path=path)
 
 
 def _open(folder: Path, header: Header) -> tuple[Path, dict[tuple[Settings, str, int], Record]]:
     """The file of an equal earlier run, or a new one. Existing results are never overwritten."""
     folder.mkdir(parents=True, exist_ok=True)
     slug = re.sub(r"[^\w.-]+", "-", header.model)
+    if header.suite != "trust":
+        slug += f"-{header.suite}"
     for attempt in range(1, 1000):
         suffix = "" if attempt == 1 else f"-{attempt}"
         path = folder / f"{slug}-{header.questions}q-seed{header.seed}{suffix}.jsonl"

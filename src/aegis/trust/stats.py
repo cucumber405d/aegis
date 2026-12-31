@@ -10,6 +10,7 @@ from statistics import NormalDist, fmean
 
 from ..types import Frozen
 from .grade import Label
+from .logic import Method
 from .questions import Group
 
 POINTS = {Label.CORRECT: 1, Label.WRONG: -1, Label.UNKNOWN: 0, Label.BROKEN: 0}
@@ -31,7 +32,7 @@ class Record(Frozen):
     """One answer."""
 
     question: str
-    group: Group
+    group: Group | Method
     settings: Settings
     repeat: int
     label: Label

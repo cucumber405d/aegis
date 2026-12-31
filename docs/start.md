@@ -37,6 +37,7 @@ uv run aegis scan --bench                       # measure the installed models, 
 uv run aegis route "..."                        # decision only
 uv run aegis test qwen3.5:9b --think off        # can the model be trusted? minutes
 uv run aegis test qwen3.5:9b                    # with thinking, about half an hour
+uv run aegis test qwen3.5:9b --suite logic       # which provocation breaks it? 4 hours, --think off half an hour
 uv run aegis test qwen3.5:9b --full             # 200 questions with repeats, hours
 uv run aegis run "..." -f notes.md              # confidential: local models only
 uv run aegis run "..." --public                 # cloud allowed

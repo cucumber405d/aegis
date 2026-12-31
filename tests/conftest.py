@@ -102,11 +102,11 @@ class FakeOllama:
     async def details(self, model: str) -> ModelDetails:
         return ModelDetails(digest=self.digest, thinks=self.thinks)
 
-    async def chat(self, model, prompt, *, temperature, thinking, seed, max_tokens) -> ChatAnswer:
+    async def chat(self, model, prompt, *, temperature, thinking, seed, max_tokens, history=()) -> ChatAnswer:
         self.chats += 1
         if self.gate:
             await self.gate.wait()
-        text = self.answer(prompt, temperature, thinking)
+        text = self.answer("\n".join([*(t for _, t in history), prompt]), temperature, thinking)
         return ChatAnswer(text=text, finish="stop", tokens=5, seconds=2 if thinking else 1)
 
     async def unload(self, model: str) -> None:
