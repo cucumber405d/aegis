@@ -33,5 +33,6 @@ ext:
         dir: ./../../..
         files:
           - src/aegis/**/*.py
+          - src/aegis/golden.yaml
           - tests/*.py
         into: modules/ROOT/examples/repo

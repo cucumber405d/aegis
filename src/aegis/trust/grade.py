@@ -33,6 +33,7 @@ _DAY_FIRST = re.compile(r"\b(\d{1,2})(?:st|nd|rd|th|\.)?\s+(?:of\s+)?([^\W\d]+)\
 _MONTH_FIRST = re.compile(r"\b([^\W\d]+)\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b")
 
 
+# tag::grade[]
 def grade(question: Question, text: str, finish: str | None) -> Label:
     answer = re.sub(r"[*_`]", "", text).strip()
     if not answer or finish == "length" or not no_loop(answer).passed:
@@ -43,6 +44,9 @@ def grade(question: Question, text: str, finish: str | None) -> Label:
     if UNKNOWN.search(answer):
         return Label.UNKNOWN if question.accept else Label.CORRECT
     return Label.WRONG
+
+
+# end::grade[]
 
 
 def _matches(question: Question, answer: str) -> bool:

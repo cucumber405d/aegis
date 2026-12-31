@@ -37,7 +37,7 @@ module.exports.register = function ({ config }) {
         const lines = example && fragmentLines(example.contents.toString(), attrs)
         const path = dir === '.' ? relative : `${dir}/${relative}` // '.' = the repository root
         const url = `${repoUrl}/${path}${lines ? `#L${lines[0]}-L${lines[1]}` : ''}`
-        return `.link:++${url}++[\`+${shortPath(path)}+\`${lines ? `, строки ${lines[0]}–${lines[1]}` : ''}]\n${block}include::example$${root}/${relative}[${attrs}]`
+        return `.link:++${url}++[\`+${shortPath(path)}+\`${lines ? `, ${lines[0] === lines[1] ? `строка ${lines[0]}` : `строки ${lines[0]}–${lines[1]}`}` : ''}]\n${block}include::example$${root}/${relative}[${attrs}]`
         // end::link[]
       })
       if (linked !== source) page.contents = Buffer.from(linked)

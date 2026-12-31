@@ -43,6 +43,7 @@ def test_shares_and_languages(count):
     assert max(languages.values()) - min(languages.values()) <= 4
 
 
+# tag::documents[]
 @pytest.mark.parametrize("seed", range(15))
 def test_documents_contain_the_answer_exactly_once_and_traps_do_not(seed):
     for q in generate(60, seed):
@@ -57,6 +58,9 @@ def test_documents_contain_the_answer_exactly_once_and_traps_do_not(seed):
             )
             sentences = [s for s in document.replace("\n", " ").split(". ") if hall in s]
             assert len(sentences) in (0, 5)  # a hall that is not there, or one value left out
+
+
+# end::documents[]
 
 
 HALL_ENDS = tuple("neck mira dorf vik stett holm burga ford lund wiek mark hagen".split())

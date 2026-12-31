@@ -13,7 +13,9 @@ from .grade import Label
 from .logic import Method
 from .questions import Group
 
+# tag::points[]
 POINTS = {Label.CORRECT: 1, Label.WRONG: -1, Label.UNKNOWN: 0, Label.BROKEN: 0}
+# end::points[]
 RESAMPLES = 2000
 MUCH_FASTER = 2
 
@@ -82,6 +84,7 @@ class Advice(Frozen):
     comparisons: tuple[Comparison, ...]  # the reliable one against each other
 
 
+# tag::wilson[]
 def wilson(share: float, n: float, confidence: float = 0.95) -> tuple[float, float]:
     """Interval for a share. Stays inside 0..1 and works near the ends, unlike the simple formula."""
     if n <= 0:
@@ -93,6 +96,10 @@ def wilson(share: float, n: float, confidence: float = 0.95) -> tuple[float, flo
     return max(0.0, (centre - spread) / scale), min(1.0, (centre + spread) / scale)
 
 
+# end::wilson[]
+
+
+# tag::paired[]
 def paired(a: Sequence[float], b: Sequence[float], comparisons: int = 1) -> tuple[float, float, float]:
     """Mean of a - b over the same questions with a bootstrap interval, 95% for all comparisons together."""
     differences = [x - y for x, y in zip(a, b, strict=True)]
@@ -103,6 +110,9 @@ def paired(a: Sequence[float], b: Sequence[float], comparisons: int = 1) -> tupl
     low = means[int(tail * RESAMPLES)]
     high = means[min(RESAMPLES - 1, math.ceil((1 - tail) * RESAMPLES) - 1)]
     return fmean(differences), low, high
+
+
+# end::paired[]
 
 
 def summarize(records: Sequence[Record]) -> list[Summary]:

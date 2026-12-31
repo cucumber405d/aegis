@@ -42,6 +42,7 @@ MAX_ANSWER = 8000  # characters kept in the result file
 MAX_FAILURES = 5  # in a row: then the server is the problem, not the model
 
 
+# tag::header[]
 class Header(Frozen):
     """Everything that has to be equal for answers to be comparable."""
 
@@ -53,6 +54,9 @@ class Header(Frozen):
     seed: int
     max_tokens: int
     suite: str = "trust"  # files from before the logic suite do not have it
+
+
+# end::header[]
 
 
 class Progress(Frozen):

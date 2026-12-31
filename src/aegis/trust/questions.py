@@ -201,12 +201,14 @@ def _document(rng: random.Random, name: str, group: Group, language: str, index:
             "seats": str(values["seats"]),
             "notice": str(values["notice"]),
         }
+        # tag::record[]
         order = list(FIELDS)
         rng.shuffle(order)
         if i == target:
             answer = day.isoformat() if field == "opened" else str(values[field])
             if missing_value:
                 order.remove(field)
+        # end::record[]
         sentences = [templates["name"], *(templates[f] for f in order)]
         paragraphs.append(" ".join(s.format(hall=hall, **shown) for s in sentences))
     asked = absent if group is Group.TRAP and not missing_value else halls[target]

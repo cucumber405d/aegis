@@ -1,7 +1,9 @@
 # Labelled requests. difficulty: 1 trivial, 2 simple, 3 moderate, 4 hard.
 # must_contain: every inner list needs at least one hit in the answer. All prompts are public data.
+# tag::cases[]
 - {name: capital, task: chat, difficulty: 1, prompt: "What is the capital of Portugal?", must_contain: [[Lisbon]]}
 - {name: greeting, task: chat, difficulty: 1, prompt: "Привет! Как дела?"}
+# end::cases[]
 - {name: arithmetic, task: chat, difficulty: 1, prompt: "What is 17 + 25? Reply with the number only.", must_contain: [["42"]]}
 - {name: translate-word, task: translate, difficulty: 1, prompt: "Translate the German word 'Rechnung' (a bill) to English.", must_contain: [[invoice, bill]]}
 - {name: extract-date, task: extract, difficulty: 1, prompt: "Extract the date as YYYY-MM-DD: 'Die Sitzung findet am 3. März 2025 statt.'", must_contain: [["2025-03-03"]]}

@@ -26,6 +26,7 @@ class EvalCase(Frozen):
     must_contain: tuple[tuple[str, ...], ...] = ()
 
 
+# tag::route-report[]
 class RouteReport(Frozen):
     cases: int
     failed: int  # the assessor returned nothing usable
@@ -35,6 +36,9 @@ class RouteReport(Frozen):
     under_routed: float  # rated easier than the label: the dangerous direction
     over_routed: float  # rated harder: only costs money
     misses: tuple[str, ...]
+
+
+# end::route-report[]
 
 
 class StrategyReport(Frozen):
